@@ -1,0 +1,32 @@
+<template>  
+    <lightning-card title="Account Data">  
+        <lightning-datatable  
+            key-field="Id"  
+            data={accountData}  
+            columns={accountColumns}  
+            selected-rows={selectedAccountRows}  
+            onrowselection={handleAccountRowSelection}  
+            hide-checkbox-column>  
+        </lightning-datatable>  
+    </lightning-card>  
+  
+    <lightning-card title="Contact Data">  
+        <lightning-datatable  
+            key-field="Id"  
+            data={contactData}  
+            columns={contactColumns}  
+            selected-rows={selectedContactRows}  
+            onrowselection={handleContactRowSelection}  
+            hide-checkbox-column>  
+        </lightning-datatable>  
+    </lightning-card>  
+  
+    <div class="slds-m-top_medium">  
+        <lightning-button  
+            label="Next"  
+            variant="brand"  
+            onclick={handleNextClick}  
+            disabled={disableNextButton}>  
+        </lightning-button>  
+    </div>  
+</template>

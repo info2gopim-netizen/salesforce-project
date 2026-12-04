@@ -1,0 +1,17 @@
+<apex:page >
+    <script src="../../soap/ajax/40.0/connection.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+    var printResult;
+    var result = sforce.connection.login("gopimarri@sfdc.com","gopi12345OmGPJkXOUbAVYp8YZUVOa6tr");
+    sforce.connection.sessionId = result.sessionId;
+    var myRecords = sforce.connection.query('select id,Name from Account limit 5');
+    var records = myRecords.getArray("records");
+    for(var i=0;i<records.length;i++)
+    {
+        printResult = printResult+'Account Name:==>'+records[i].Name+' ==Account Id:==>'+records[i].Id+'\n';
+    }
+    alert(printResult);
+    
+    </script>
+</apex:page>

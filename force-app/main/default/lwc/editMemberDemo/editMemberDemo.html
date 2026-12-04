@@ -1,0 +1,131 @@
+<template>
+    
+    <template if:true={datatoshow}>
+        <div  class="slds-scrollable_x">
+                    <lightning-datatable
+                        key-field="name"
+                        data={datatoshow}
+                        columns={columns}
+                        onrowaction={handlerowaction}
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+       
+             <div class="slds-float_right slds-m-top_large  slds-size_1-of-1 pagination" >
+                 <template if:true={totalRecords}>
+                  <c-pagination totalrecords={totalRecords} page-size={pageSize} onpagination={handlePagination}></c-pagination>
+                 </template>
+             </div>
+       </div>
+      
+    <template if:true={showEditModal}>
+       
+       <div class="slds-box slds-theme_default " style="margin-top:5rem;">
+           
+       <div>
+           <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+               Selected PCP -  {selectedname} | {selectedtype} - {selectedNPI}            </h2>
+       
+               <div class="slds-grid">
+               
+                   <lightning-layout-item size="4">
+               <lightning-input type="date" label="Start Date" date-style="short" value ={selectedstartdate} disabled></lightning-input> 
+               </lightning-layout-item>
+               <lightning-layout-item size="4">
+               <lightning-input type="date" label="End Date" date-style="short"  value ={selectedEnddate} class="slds-p-left_large" disabled></lightning-input> 
+               </lightning-layout-item>
+               <lightning-layout-item size="4">
+               <lightning-combobox
+           name="Termination Reason"
+           label="Termination Reason"
+           value={selectedtermreason}
+           placeholder="Select Reason"
+           options={termreasonslist}
+           class="slds-p-left_large"
+           ></lightning-combobox>
+           </lightning-layout-item>          
+               
+               
+               
+        </div>
+       
+        <div class="slds-grid">
+               
+            <lightning-layout-item size="4">
+               <lightning-input type="text" label="PCP Type" value={selectedtype}  ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="4">
+               <lightning-combobox
+                    name="Select Overrride Reason"
+                    label="Select Overrride Reason"
+                    value={selectedreasons}
+                    placeholder="Select Reason"
+                    options={overridereasons}
+                    onchange={handleSelectedPCPOverrideChange}
+                    class="slds-p-left_large">
+                </lightning-combobox>
+           </lightning-layout-item>
+           
+        </div>
+    </div>
+       
+    <div class="slds-m-top_medium slds-m-bottom_x-large">
+        <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+               Previous PCP -  {nexttoselectedname} | {nexttoselectedtype} - {nexttoselectedNPI}     </h2>
+       
+            <div class="slds-grid">
+                  
+               <lightning-layout-item size="4">                
+               <lightning-input type="date" label="Start Date" date-style="short" value ={nexttoselectedstartDate}  disabled></lightning-input>
+               </lightning-layout-item>
+               <lightning-layout-item size="4">
+               <lightning-input type="date" label="End Date" date-style="short" value ={nexttoselectedEnddate} class="slds-p-left_large"></lightning-input>
+               </lightning-layout-item>
+               <lightning-layout-item size="4">
+                 <lightning-combobox
+                    name="Termination Reason"
+                    label="Termination Reason"
+                    value={nexttoselectedtermreason}
+                    placeholder={nexttoselectedtermreason}
+                    options={termreasonslist}
+                    read-only=true
+                    class="slds-p-left_large"
+                 ></lightning-combobox>
+               </lightning-layout-item>
+            </div>
+        <div class="slds-grid">
+            <lightning-layout-item size="4">
+                <lightning-combobox
+                    name="PCP Type"
+                    label="PCP Type"
+                    value={nexttoselectedtype}
+                    options={pcpList}
+                    read-only=true
+                    placeholder="Select Reason"
+                    onchange={handleChange}                           
+               ></lightning-combobox>
+            </lightning-layout-item>
+               
+                 <lightning-layout-item size="4">
+                    <lightning-combobox
+                        name="Select Overrride Reason"
+                        label="Select Overrride Reason"
+                        value={selectedreasons}
+                        placeholder="Select Reason"
+                        options={overridereasons}
+                        onchange={handleOverrideChange}
+                        class="slds-p-left_large"
+                    ></lightning-combobox>
+                 </lightning-layout-item>
+            </div>
+        </div>
+                <p align="right">
+            <lightning-button label="Cancel"  onclick={handleCancelClick} class="slds-m-left_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Submit"  onclick={handleSubmitClick} class="slds-m-left_x-small"></lightning-button>
+            </p>
+         </div>
+       
+        </template>
+     </template>
+       
+       
+</template>

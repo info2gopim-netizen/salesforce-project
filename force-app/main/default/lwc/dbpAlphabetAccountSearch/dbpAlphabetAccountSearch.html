@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title="Alphabet Search">
+        <div class="slds-p-around_medium">
+
+            <!-- Alphabet Buttons -->
+            <div class="alpha-grid slds-m-bottom_medium">
+                <template for:each={letters} for:item="ch">
+                    <button
+                        key={ch}
+                        class={buttonClass}
+                        data-letter={ch}
+                        onclick={handleLetterClick}
+                        aria-pressed={isSelected}
+                    >
+                        {ch}
+                    </button>
+                </template>
+
+                <button
+                    class={digitButtonClass}
+                    data-letter="0-9"
+                    onclick={handleLetterClick}
+                    title="Names starting with 0-9"
+                >
+                    0-9
+                </button>
+            </div>
+
+            <!-- Results Header -->
+            <div class="slds-text-title_caps slds-m-bottom_small">
+                <template if:true={selectedPrefix}>
+                    Showing Accounts starting with "{selectedPrefix}"
+                </template>
+                <template if:false={selectedPrefix}>
+                    Select a letter to search
+                </template>
+            </div>
+
+            <!-- Results Table -->
+            <lightning-datatable
+                key-field="id"
+                data={rows}
+                columns={columns}
+                is-loading={isLoading}
+                hide-checkbox-column
+            >
+            </lightning-datatable>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_small">
+                    {errorMessage}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

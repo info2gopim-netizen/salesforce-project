@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Create Contact">
+       <c-customevent-create-contact-child onsenddata={getdata}></c-customevent-create-contact-child>
+    </lightning-card>
+    <lightning-card title="Contact Created Information" icon-name="standard:contact">
+        <p>The contact First Name Entered is: {contactfirstname}</p>
+        <p>The contact Last Name Entered is: {contactlastname}</p>
+        <p>The contact Phone Entered is: {contactphone}</p>
+    </lightning-card>
+</template>

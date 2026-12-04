@@ -1,0 +1,27 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Intrest Calculation" icon-name="standard:account">
+        <div class="slds-m-around_small">
+
+            <lightning-input value={p} label="Principal Amount" onchange={handleClickPrice}>
+            </lightning-input>
+
+            <lightning-input value={t} label="Total Number Of Months" onchange={handleClickTerm}>
+            </lightning-input>
+
+            <lightning-input 
+                type="number" 
+                formatter="percent-fixed"
+                step="1"
+                value={r} label="Rate Of Interest" onchange={handleClickROI}>
+
+            </lightning-input>
+            <br/>
+            <lightning-button label="Calucate SI"
+            variant="brand"
+            onclick={calculateSi} ></lightning-button>
+    </div>
+    <div class="slds-m-around_x-large" if:true={totalIntrestAndAmount}>
+        <strong>Total Amount (Interest + Principal is : {totalIntrestAndAmount}</strong>
+    </div>
+    </lightning-card>    
+</template>

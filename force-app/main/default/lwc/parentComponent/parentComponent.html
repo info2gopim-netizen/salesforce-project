@@ -1,0 +1,21 @@
+<template>
+    <!--Below is the standard way of calling-->
+    <div class="slds-m-around_small" >
+        <strong>I am inside Parent Comp</strong> <br/>
+        <c-child-comp  
+            message="Message From Parent to child"
+            pageno ="10 page number from paretnt to child" 
+            onsimple={handleSimpleEvent}></c-child-comp>
+    </div>
+     <!--Below is the example with Bubbling way of calling-->
+     <div class="slds-m-around_small" onsimplebubble={handleEventWithBubble}>
+        <strong>I am inside Parent Comp with Bubble</strong> <br/>
+        <c-child-comp  
+            message="Message From Parent to child Bubble"
+            pageno ="10 Bubble" 
+            ></c-child-comp>
+    </div>
+    <div class="slds-m-around_small">
+        <lightning-button variant="brand" label="Calling Child CompMethod" title="Child Component Method Calling" onclick={callChildCompMethod}></lightning-button>
+    </div>
+</template>

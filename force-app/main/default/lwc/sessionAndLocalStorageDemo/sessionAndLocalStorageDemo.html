@@ -1,0 +1,40 @@
+<!-- Home Page -->
+<template>
+    <lightning-card variant="Narrow" title="Hello" icon-name="standard:account">
+        <div>
+            <p>localStorage and sessionStorage are almost identical and have the same API. The difference is that with
+                sessionStorage, the data is persisted only until the window or tab is closed. With localStorage, the
+                data is
+                persisted until the user manually clears the browser cache or until your web app clears the data. This
+                tutorial
+                features localStorage, but the syntax for sessionStorage is the same.</p>
+        </div>
+
+        <lightning-input type="text" variant="standard" name="SessionName" label="Enter Session Storage Value"
+            value={storageValue} onchange={handleInputChange}></lightning-input><br /><br />
+        <lightning-button-group>
+            <lightning-button variant="brand" label="Set Session" title="Session Storage Demo"
+                onclick={setSessionStorage}></lightning-button> &nbsp;
+            <lightning-button variant="brand" label="Remove Session" title="Remove Session Storage Demo"
+                onclick={removeSessionStorage}></lightning-button>&nbsp;
+            <lightning-button variant="brand" label="Clear Session" title="Clear Session Storage Demo"
+                onclick={clearSessionStorage}></lightning-button>&nbsp;
+            <lightning-button variant="brand" label="Get Session" title="Get SessionStorage Value"
+                onclick={getSessionStorageValue}></lightning-button>
+        </lightning-button-group>
+        <div>
+            <b>localStorage Demo</b>
+            <lightning-button-group>
+                <lightning-button variant="brand" label="Set Local Storage" title="Storage Demo"
+                    onclick={setLocalStorage}></lightning-button> &nbsp;
+                <lightning-button variant="brand" label="Remove Storage" title="Remove Storage Demo"
+                    onclick={removeLocalStorage}></lightning-button>&nbsp;
+                <lightning-button variant="brand" label="Clear Storage" title="Clear Storage Demo"
+                    onclick={clearLocalStorage}></lightning-button>&nbsp;
+                <lightning-button variant="brand" label="Get Storage" title="Get Storage Value"
+                    onclick={getLocalStorageValue}></lightning-button>
+            </lightning-button-group>
+        </div>
+    </lightning-card>
+
+</template>

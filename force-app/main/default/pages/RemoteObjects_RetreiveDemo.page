@@ -1,0 +1,44 @@
+<apex:page >
+    <apex:remoteObjects jsNamespace="RemoteObjectModel">
+        <apex:remoteObjectModel name="Contact" fields="FirstName,LastName">
+            <apex:remoteObjectField name="Phone"/>
+        </apex:remoteObjectModel>
+    </apex:remoteObjects>
+    
+    <script>
+    var cons = new RemoteObjectModel.Contact();
+    cons.retrieve( 
+        {where: { 
+            FirstName: {eq: 'Gopi'}, 
+            LastName: {eq: 'Marri'} 
+        }, 
+         orderby: [ {LastName: 'ASC'}, {FirstName: 'ASC'} ],
+         limit: 1 },
+        function(err,records)
+        {
+            if(err)
+            {
+                console.log(err.message);
+                alert(err);
+            }
+            else
+            {
+                console.log('Number of records returned -->'+records.length);
+                console.log(records[0]);
+                var fname = records[0].get('FirstName');
+                var lname = records[0].get('LastName');
+                // var phone1 = records.get('Phone');
+                console.log(fname +' '+ lname );
+            }
+            document.getElementById("fnam").innerHTML = fname;
+            document.getElementById("lnam").innerHTML = lname;
+        }   
+    );
+    </script>
+    
+     <div class="mypage">
+        <h2>Contact Retreive With Remote Objects Demo</h2><br/>
+         <p id="fnam"/>
+         <p id="lnam" />
+    </div>    
+</apex:page>

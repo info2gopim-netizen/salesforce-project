@@ -1,0 +1,15 @@
+<template>
+    <div class="slds-box slds-theme_default">
+        <!-- View Record-->
+        <lightning-record-form record-id={recordId} object-api-name={objectApiName} layout-type="Full" mode="View"
+            columns="2" density="comfy"></lightning-record-form>
+            <!-- Edit Record-->
+        <lightning-record-form record-id={recordId} object-api-name={objectApiName} layout-type="Full" mode="Edit"
+            columns="2" density="comfy" onsubmit={handleSubmit} onerror={handleError} onsuccess={handleSuccess}>
+        </lightning-record-form>
+        <!-- ReadOnly Record-->
+        <lightning-record-form record-id={recordId} object-api-name={objectApiName} layout-type="Full" mode="readonly"
+            columns="2" density="comfy">
+        </lightning-record-form>
+    </div>
+</template>

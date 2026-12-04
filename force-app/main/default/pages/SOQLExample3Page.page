@@ -1,0 +1,29 @@
+<apex:page controller="SOQLExample3" >
+    <apex:form >
+        <apex:pageBlock title="Dynamic SOQL">
+            <apex:pageBlockButtons location="top">
+              <apex:commandButton action="{! search }" value="search"/>
+                <apex:commandButton action="{! dynamicSearch }" value="Dynamic Search"/>
+            </apex:pageBlockButtons>
+            <apex:pageBlockSection >
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Enter Name">
+                        <apex:inputText value="{! accName }"/>
+                    </apex:outputLabel>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Enter Industry">
+                        <apex:inputText value="{! accIndustry }"/>
+                    </apex:outputLabel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Result" rendered="{! !ISNULL(accs) }">
+          <apex:pageBlockTable value="{! accs }" var="a">
+                <apex:column value="{! a.Name }"/>
+                <apex:column value="{! a.Industry}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,16 @@
+<template>
+    <div>
+        <lightning-card variant="Narrow" title="Sending Data From Parent to Child" icon-name="standard:utitlity">
+            <lightning-input type="text" variant="standard" name="firstname" label="FirstName" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input type="text" variant="standard" name="lastname" label="LastName" onchange={handleChange}>
+            </lightning-input>
+            <lightning-button variant="standard" label="Send Data To Child" onclick={sendDataToChild}>
+            </lightning-button> <br/><br/>
+            <strong>Below is the display coming from the child component lwcChild </strong>
+            <div class="slds-col slds-size_12-of-12 slds-p-horizontal--small slds-m-bottom--medium">
+                <c-lwc-child child-attr-val={fullNameVal}></c-lwc-child>
+            </div>
+        </lightning-card>
+    </div>
+</template>

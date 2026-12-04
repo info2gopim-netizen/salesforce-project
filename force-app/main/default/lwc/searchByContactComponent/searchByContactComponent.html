@@ -1,0 +1,48 @@
+<template>
+    <lightning-card variant="Narrow" title="Search Contacts" icon-name="standard:contact">
+        <div class="slds-m-around_large">
+            <lightning-layout>
+                <lightning-layout-item size="6">
+                    <lightning-input type="text" variant="standard" name="firstame" label="FirstName"
+                        onchange={handleInput} required="true" value={firstName}></lightning-input>
+                    <lightning-input type="text" variant="standard" name="lastname" label="LastName"
+                        onchange={handleInput} value={lastName}></lightning-input>
+                    <lightning-input type="tel" variant="standard" name="phonenumber" label="Phone Number"
+                        onchange={handleInput} placeholder="areacode-phone" max-length="10" value={phoneNumber}>
+                    </lightning-input>
+                </lightning-layout-item> &nbsp;&nbsp;&nbsp;
+                <lightning-layout-item size="6">
+                    <lightning-input type="number" variant="standard" name="zipcode" label="Zip Code"
+                        onchange={handleInput} value={zipCode}></lightning-input>
+                    <lightning-input type="date" variant="standard" name="dob" label="Date Of Birth"
+                        onchange={handleInput} value={DOB}></lightning-input>
+                    <lightning-input type="email" variant="standard" name="email" label="Email" onchange={handleInput}
+                        value={email}></lightning-input> <br />
+                </lightning-layout-item>
+            </lightning-layout>
+            <div class="slds-align_absolute-center">
+            <lightning-button label="Search Contacts" variant="brand" onclick={handleSearch}></lightning-button> &nbsp;&nbsp;
+            <lightning-button label="Reset" variant="brand" onclick={handleReset}></lightning-button>
+            </div>
+        </div>
+        <template if:true={error}>
+            <p style="color: red;">{error}</p>
+        </template>
+    </lightning-card>
+    <lightning-card variant="Narrow" title="Search Results" icon-name="standard:search">
+        <div class="slds-border_bottom" if:true={contacts}>
+            <template for:each={contacts} for:item="cons">
+                <lightning-layout vertical-align="center" key={cons.id}>
+                    <div class="slds-p-around_medium">
+                        <lightning-button variant="base" label={cons.Name} title="View Cotnact"
+                            onclick={handleContactView} value={cons.Id}></lightning-button>
+                        <div>First Name:{cons.FirstName} &nbsp; Last Name: {cons.LastName} &nbsp;</div>
+                        <div>Phone: {cons.Phone} &nbsp;Email: {cons.Email}</div>
+                        <lightning-input id={cons.Id} data-id="checkbox" type="checkbox" label="Is Duplicate Record"
+                            onclick={handleCheckBoxChange}></lightning-input>
+                    </div>
+                </lightning-layout>
+            </template>
+        </div>
+    </lightning-card>
+</template>

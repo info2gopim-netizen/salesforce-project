@@ -1,0 +1,8 @@
+<apex:page >
+    <apex:form >
+        <apex:pageBlock title="External Java Script File Import Test">
+            <apex:includeScript value="{!$Resource.GopiExternalJavascriptfile}"/>
+            <apex:commandButton value="ClickMe" onclick="show()"/>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

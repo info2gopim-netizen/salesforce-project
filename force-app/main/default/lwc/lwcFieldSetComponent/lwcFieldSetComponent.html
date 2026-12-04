@@ -1,0 +1,33 @@
+<template>    
+    <div class="c-container">
+        <div class="slds-card">
+            <div class="slds-media__body">
+                <h2 class="slds-card__header-title">
+                    <span>{lblobjectName} Records ({recordCount})</span>
+                </h2>
+            </div>
+            <div class="slds-card__body">
+                
+                <lightning-datatable 
+                    key-field="Id"
+                    resize-step = "true"
+                    column-widths-mode="auto"
+                    data={tableData}
+                    columns={columns}
+                    show-row-number-column="true"
+                    default-sort-direction={defaultSortDirection}
+                    sorted-direction={sortDirection}
+                    sorted-by={sortedBy}
+                    onsort={onHandleSort}>
+                    <!--min-column-width=200-->
+                </lightning-datatable> 
+            <!--   <div class="slds-m-around_medium">
+                    <p class="slds-m-vertical_medium content">
+                             Displaying {startingRecord} to {endingRecord} of {totalRecountCount} records.
+                             Page {page} of {totalPage}. </p>
+                    <c-paginator onprevious={previousHandler} onnext={nextHandler}></c-paginator>
+                </div>--> 
+            </div>                           
+        </div> 
+    </div>    
+</template>

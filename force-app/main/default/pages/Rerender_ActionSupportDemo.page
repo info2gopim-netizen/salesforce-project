@@ -1,0 +1,31 @@
+<apex:page controller="SOQL_SearchController" sidebar="false">
+    <apex:form >
+        <apex:outputLabel >Search By Account Name: </apex:outputLabel>&nbsp;&nbsp;
+        <apex:selectList size="1" value="{!searchName}">
+            <apex:selectOption itemValue="--Select--" itemLabel="--Select--" />
+            <apex:selectOptions value="{!listAccNameOpts}"/>
+            <!-- Whenever you are using ActionSupport you need to use with in the component with java script event -->
+            <apex:actionSupport event="onchange" action="{!doSearch}" reRender="out,msg" status="myStatus" />
+        </apex:selectList>&nbsp;&nbsp;
+        <!-- <apex:actionFunction name="sowactionresults" action="{!doSearch}" status="myStatus"  reRender="msg,out" /> -->   <br/><br/> 
+        <apex:pageMessages id="msg"/>
+        
+        <apex:outputPanel id="out" >
+            <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <apex:image value="{! $Resource.LoadingImage}" style="height:80px;width:80px" />
+                </apex:facet>
+                <apex:facet name="stop">
+                    <apex:pageBlock title="Render Demo" rendered="{! IF(accList.Size == 0,false,true) }">
+                        <apex:pageBlockTable value="{!accList}" var="acc">
+                            <apex:column value="{!acc.Name}" />
+                            <apex:column value="{!acc.Industry}" />
+                            <apex:column value="{!acc.Type}" />
+                            <apex:column value="{!acc.Phone}" />
+                        </apex:pageBlockTable>
+                    </apex:pageBlock>
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,18 @@
+<apex:page controller="REST_CricketPlayerCallout_Version1">
+            <apex:pageMessages />
+    <apex:form >
+        <apex:pageBlock title="REST_CricketPlayerCallout_Version1">
+            <apex:outputLabel >Search By Player Name</apex:outputLabel> &nbsp;&nbsp;
+            <apex:inputText value="{!searchByName}" />&nbsp;&nbsp;
+            <apex:commandButton value="Search with the Player" action="{!findPlayerDetails}" />
+            <apex:pageBlockTable value="{!listPlayersWrapperObj}" var="pobj">
+                <apex:column headerValue="Select">
+                    <apex:inputCheckBox />
+                </apex:column>
+                <apex:column headerValue="Player Id" value="{!pobj.player_id}" />
+                <apex:column headerValue="Player Name" value="{!pobj.uname}" />
+                <apex:column headerValue="Player Full Name" value="{!pobj.fname}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

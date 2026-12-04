@@ -1,0 +1,14 @@
+<apex:page standardcontroller="Account" recordSetVar="accrecords">
+    <apex:form >
+        <apex:pageBlock title="Account Details">
+            <apex:pageBlockTable value="{!accrecords}" var="a" rows="10" >
+                <apex:column >
+                    <apex:facet name="header" >Action</apex:facet>
+                    <apex:commandLink value="edit" action="/{!a.id}/e?retURL={!a.id}" />
+                    <apex:facet name="footer" >This is my Footer.</apex:facet>
+                </apex:column>
+                <apex:column value="{!a.name}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

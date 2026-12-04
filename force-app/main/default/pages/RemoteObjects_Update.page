@@ -1,0 +1,39 @@
+<apex:page title="Remote Objects Create Operation Demo">
+    <apex:remoteObjects jsNamespace="RemoteObjectModel">
+        <apex:remoteObjectModel name="Contact" fields="Id,FirstName,LastName,Phone"/>
+    </apex:remoteObjects>
+    
+    <script>
+    
+    // Handle the Save button
+    function updateContact(e){
+        e.preventDefault();
+        
+        var record = new RemoteObjectModel.Contact({
+            Id: $jQuery('0037F00000Jcepz').val(),
+            FirstName: $jQuery('Gopi').val(),
+            LastName: $jQuery('Marri').val(),
+            Phone: $jQuery('9740345672').val(),
+        });
+        record.update(updateCallback);
+    }
+    
+    // Callback to handle DML Remote Objects calls
+    function updateCallback(err, ids){
+        if (err) { 
+            displayError(err); 
+        } else {
+            console.log(ids);
+            // Reload the contacts with current list
+            getAllContacts();
+            $jQuery.mobile.changePage('#listpage', {changeHash: true});
+        }
+    }
+    
+    </script>
+    
+    <div class="mypage">
+        <h2>Contact Update With Remote Objects Demo</h2><br/>
+        Contacthas has been updated succefully!!  <p id="contactId"/>
+    </div>    
+</apex:page>

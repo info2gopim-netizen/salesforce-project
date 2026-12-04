@@ -1,0 +1,23 @@
+<apex:page >
+    <apex:includeScript value="{! URLFOR($Resource.JqueryUI,'/mgr/js/jquery.js') }"/>
+    <apex:includeScript value="{! URLFOR($Resource.JqueryUI,'/mgr/js/jquery-ui.js') }"/>
+    <apex:includeScript value="{! URLFOR($Resource.JqueryUI,'/mgr/js/jquery-ui.min.js') }"/>
+    <script>
+    j$= jQuery.noConflict();
+    
+    function show()
+    {
+        var myName = j$('[id$=name]').val();
+        alert(myName);
+        j$('[id$=two]').val(myName);  
+    }
+    </script>
+    <apex:form >
+        <apex:pageBlock title="FirstBlock">
+            Enter Name : <apex:inputText id="name" onchange="show()" />
+        </apex:pageBlock>
+        <apex:pageBlock title="Display Name">
+            Name you Entered is: <apex:inputText id="two"/>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

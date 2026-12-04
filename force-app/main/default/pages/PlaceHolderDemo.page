@@ -1,0 +1,13 @@
+<apex:page standardController="Account">
+    <apex:form >
+        <apex:pageBlock title="Place Holder Demo">
+            <apex:pageBlockSection >
+                <apex:inputField value="{!Account.Name}" html-placeholder="Enter Account name." />
+                <apex:inputField value="{!account.Phone}" html-placeholder="Please enter Phone number." />
+                <apex:inputField value="{!account.AccountNumber}" html-placeholder="478788788"/>
+                <apex:inputField value="{!account.Site}" html-placeholder="srinivas4sfdc.com"/>
+                <apex:inputField value="{!account.Fax}" html-placeholder="A77GHSH"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

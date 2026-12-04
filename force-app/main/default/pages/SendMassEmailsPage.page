@@ -1,0 +1,5 @@
+<apex:page controller="SendMassEmails" >
+    <apex:form >
+      <apex:commandButton action="{! createContactAndSendMassEmail }" value="Send Email" />
+    </apex:form>
+</apex:page>

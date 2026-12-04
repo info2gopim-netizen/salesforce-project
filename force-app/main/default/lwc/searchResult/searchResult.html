@@ -1,0 +1,190 @@
+<template>    
+    <div class="c-topcontainer">
+        <template lwc:if={providerResultData}>
+            <template iterator:it={providerResultData}>
+                <div class="c-container"  key={it.value.providerName}>
+                    <!-- Header  Section -->
+                    <div class="slds-grid slds-gutters page-section page-header" style=" margin-left: 8px; margin-right: 8px; " >  
+                        <!-- Provider Icon -->
+                        <div class=" slds-size_1-of-12 "> 
+                            <template lwc:if={isSearchByPractioner}>
+                                <img style="max-height: 42px" alt="" src={facilityGrpIcon}/>
+                            </template>
+                            <template lwc:else>
+                                <img style="max-height: 42px" alt="" src={providerIcon}/>
+                            </template>
+                        </div>
+                        <!-- Header provider Info Section -->
+                        <div class=" slds-size_5-of-12 ">
+                            <span style="color: rgb(42 84 121); font-weight: 600;" class="slds-text-heading_medium">{it.value.providerName}</span></br>
+                            
+                            <template  iterator:it={it.value.providerSpeciality} >                                    
+                                <span style="color: #7b7778;" key={it.value.id}>{it.value} 
+                                <span if:true={it.first}>
+                                    &nbsp;|&nbsp;
+                                </span>
+                            </span> 
+                            </template></br>
+                            <span >
+                                <template lwc:if={it.value.isPrvdrInNetwork} class="slds-p-right-small">
+                                    <img style="max-height: 23px"  src={inNetworkIcon}/> 
+                                </template>
+                                <template lwc:else class="slds-p-right-small">
+                                    <img style="max-height: 23px"  src={outOfNetworkIcon}/> 
+                                </template>
+                                <template lwc:if={it.value.isAcptngNewPatients} class="slds-p-right-small">
+                                    <img style="max-height: 23px"  src={acceptingNewPatient}/> 
+                                </template>
+                                <template lwc:else class="slds-p-right-small">
+                                    <img style="max-height: 23px"  src={notAcceptingNewPatient}/> 
+                                </template>
+                                <template lwc:if={it.value.isPcpIndicator} class="slds-p-right-small">
+                                    <img style="max-height: 23px"  src={pcpIndicatorY}/> 
+                                </template>
+                                <template lwc:else class="slds-p-right-small">
+                                    <img style="max-height: 23px"  src={pcpIndicatorN}/> 
+                                </template>
+                            </span>                            
+                        </div>
+                        
+                        <!-- Header provider Location Section -->                        
+                        <div class="slds-grid slds-gutters  slds-size_6-of-12 slds-border_left">
+                            <div class="slds-col slds-size_6-of-12 " >
+                                <template lwc:if={it.value.selectedAddress1} data-id={it.value.loctnId}>
+                                    <span style=" font-weight: 600; font-size: small;">{it.value.selectedAddress1}</span></br>
+                                    <span>{it.value.selectedAddress2}</span> . Distance 2.1 Miles
+                                </template>
+                            </div>
+                            <div class="slds-size_6-of-12 slds-float_right slds-p-top-small " >
+                                <lightning-combobox
+                                    data-id={it.value.comboxId}
+                                    name="progress"
+                                    label=""
+                                    value={value}
+                                    placeholder={it.value.locationPlchldr}
+                                    options={it.value.providerAddressOptns}
+                                    onchange={handleLocationChange} >
+                                </lightning-combobox>
+                            </div>                        
+                        </div>
+                    </div>
+                    <!-- Body Section -->
+                    <div class="slds-section slds-is-close  slds-p-top-small" data-id={it.value.dataId} >
+                        <!-- Accordion Icon-->                       
+                        <button type="button" aria-controls={it.value.dataId}  class="slds-button " data-buttonid={it.value.dataId} 
+                            onclick={toggleSection} variant="brand-outline" style="background-color: white; margin-left: 20px; margin-top: 17px;">
+                            <lightning-icon icon-name="utility:switch" alternative-text="button icon" size="small"
+                                class="slds-section__title-action-icon slds-button__icon_left">
+                            </lightning-icon>                                
+                        </button>
+                        <!-- First Row-->                    
+                        <div class="slds-grid slds-gutters slds-p-top-medium" style="margin-left: 8%;  margin-top: -25px;">                       
+                    
+                            <div class="slds-col slds-size_2-of-12 ">
+                                <span style=" font-weight: 600; font-size: large;" class="slds-text-heading_small">Provider ID </span></br>
+                                <span style="color: #7b7778;">{it.value.providerId}</span>
+                            </div>
+                            <div class="slds-col slds-size_2-of-12 ">
+                                <span style=" font-weight: 600; font-size: large;"  class="slds-text-heading_small">NPI</span></br>
+                                <span style="color: #7b7778;">{it.value.npi}</span>
+                            </div>
+                            <div class="slds-col slds-size_2-of-12 ">
+                                <span style=" font-weight: 600; font-size: large;"  class="slds-text-heading_small">EIN/Tax ID</span></br>
+                                <span style="color: #7b7778;">{it.value.taxId}</span>
+                            </div>
+                            <div class="slds-col slds-size_2-of-12 ">
+                                <span  style=" font-weight: 600; font-size: large;" class="slds-text-heading_small">Gender</span></br>
+                                <span style="color: #7b7778;">{it.value.gender}</span>
+                            </div>
+                            <div class="slds-col slds-size_2-of-12 ">
+                                <lightning-button variant="brand" label="Assign To Member" title="Primary action" onclick={handleAssignToMember} class="slds-m-left_medium"></lightning-button>
+                            </div>
+                        </div>
+
+                        <!--Expendable Section -->
+                        <div class="slds-section__content">
+                            <div class="slds-grid slds-gutters slds-p-top_small slds-p-bottom_small" style="margin-left: 8%; " >                       
+                                <div class="slds-col slds-size_2-of-12 ">
+                                    <span style=" font-weight: 600; font-size: large;"  class="slds-text-heading_small">Provider Type</span> </br>
+                                    <span style="color: #7b7778;">{it.value.providerId}</span>
+                                </div>
+                                <div class="slds-col slds-size_3-of-12 ">
+                                    <span style=" font-weight: 600; font-size: large;"  class="slds-text-heading_small">Language Spoken </span></br>                                
+                                    <template  iterator:it={it.value.providerLanguage} >                                    
+                                        <span style="color: #7b7778;" key={it.value.id}>{it.value}
+                                        <span if:true={it.first}>
+                                            ,&nbsp; 
+                                        </span>
+                                    </span> 
+                                    </template>
+                                </div>                            
+                            </div>
+                            <!-- Address Info Section -->
+                            <div class="slds-grid slds-gutters slds-p-top_small" style=" margin-left: 8%;    margin-right: 5px; " >                           
+                                <div class="slds-col slds-size_12-of-12 add-netwrk-info " >
+                                    <span class="slds-text-heading_medium" >Address Information</span> </br>                                
+                                </div>                            
+                            </div> 
+                            <div class="slds-grid slds-gutters slds-p-top_small slds-p-bottom_small" style=" margin-left: 8%;    " >
+                                <div class="slds-col slds-size_1-of-12 ">
+                                    <img style="max-height: 40px" alt="Image on T.O." src={practiceAddrss}/>
+                                </div>
+                                <div class="slds-col slds-size_3-of-12 ">
+                                    <span style=" font-weight: 600; font-size: large;" class="slds-text-heading_small">Practice Address </span> </br>
+                                    <span style="color: #7b7778;">{it.value.physicalAddress.street1} {it.value.physicalAddress.street2}</span></br>
+                                    <span style="color: #7b7778;">{it.value.physicalAddress.city} {it.value.physicalAddress.state} {it.value.physicalAddress.zipcode}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-12 ">
+                                    <img style="max-height: 40px" alt="Image on T.O." src={mailingAddrss}/>
+                                </div>
+                                <div class="slds-col slds-size_3-of-12 ">
+                                    <span style=" font-weight: 600; font-size: large;" class="slds-text-heading_small">Mailing Address </span></br>                                    
+                                    <span style="color: #7b7778;">{it.value.mailingAddress.street1} {it.value.mailingAddress.street2}</span></br>
+                                    <span style="color: #7b7778;">{it.value.mailingAddress.city} {it.value.mailingAddress.state} {it.value.mailingAddress.zipcode}</span>
+                                </div>   
+                                <div class="slds-col slds-size_3-of-12 ">                                  
+                                    <span style="font-weight: 600; font-size: small;">Phone: </span><span style="color: #7b7778;"> <lightning-formatted-phone value={it.value.phone}></lightning-formatted-phone> </span></br>
+                                    <span style="font-weight: 600; font-size: small;">Effective Date:</span><span style="color: #7b7778;"> {it.value.effectiveDate} </span></br>
+                                    <span style="font-weight: 600; font-size: small;">Term Date:</span><span style="color: #7b7778;"> {it.value.termDate} </span>
+                                </div>                                  
+
+                            </div>
+                            <!-- Network Info Section -->
+                            <div class="slds-grid slds-gutters slds-p-top_small" style=" margin-left: 8%; margin-right: 5px;   " >                               
+                                <div class="slds-col slds-size_12-of-12 add-netwrk-info " >
+                                    <span class="slds-text-heading_medium" >Network Information</span> </br>                                
+                                </div>                              
+                                
+                            </div> 
+                            <div class="slds-grid slds-gutters slds-p-top_small" style=" margin-left: 8%; margin-right: 5px;   " >
+                                <div  class="slds-scrollable_x slds-col slds-size_12-of-12" >
+                                    <lightning-datatable
+                                        key-field="name"
+                                        data={it.value.networkTableWrap}
+                                        columns={columns}
+                                        onrowaction={handlerowaction}
+                                        hide-checkbox-column="true">
+                                    </lightning-datatable>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Expendable Section Ends -->
+                    </div>
+                </div>   
+                 <!-- <span style="color: rgb(185 180 180);margin-left: 20px;margin-right: 20px;" key={it.value.providerName}>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span> -->
+            
+                
+            </template>
+            <template lwc:if={totalProvider}>
+                <div class="slds-float_middle slds-m-top_large  slds-size_12-of-12 pagination pagintn" key={it.value.pagintnDataId} >                                    
+                    <c-pagination totalrecords={totalProvider} page-size={pageSize} onpagination={handlePagination} ></c-pagination>            
+                </div>
+            </template>
+        </template> 
+        <template lwc:else>
+            <div class="slds-col slds-size_12-of-12  no-result" >
+                <span class="slds-text-heading_medium" >No Result Found !!!</span> </br>                            
+            </div>
+        </template>    
+    </div>   
+</template>

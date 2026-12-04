@@ -1,0 +1,20 @@
+<template>
+    <lightning-input
+        value = {firstName}
+        name="firstName"
+        label="First Name"
+        onchange={handleChange}
+    ></lightning-input>
+    <lightning-input
+        value = {lastName}
+        name="lastName"
+        label="Last Name"
+        onchange={handleChange}
+    ></lightning-input>
+    <div>
+        <p>
+          <b>Uppercased Full Name: {uppercasedFullName}</b>  
+        </p>
+    </div>
+   
+</template>

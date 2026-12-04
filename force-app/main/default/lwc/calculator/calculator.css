@@ -1,0 +1,10 @@
+.button-grid {  
+    display:  inline-grid;;  
+    grid-template-columns: repeat(3, 1fr);  
+    gap: 5px;  
+}  
+  
+.button {  
+    width: 100%;  
+    box-sizing: border-box;  
+}

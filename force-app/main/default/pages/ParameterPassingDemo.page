@@ -1,0 +1,7 @@
+<apex:page >
+    <apex:form >
+        <apex:outputLink value="/apex/PassingParameterDemo2">Click Here to Login Page
+           <apex:param name="msg" value="Successfully Redirected." />
+        </apex:outputLink>
+    </apex:form>
+</apex:page>

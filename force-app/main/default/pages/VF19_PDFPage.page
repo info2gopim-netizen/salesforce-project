@@ -1,0 +1,27 @@
+<apex:page standardController="Account" recordSetVar="accs" renderAs="pdf" applyBodyTag="false">
+  <!--
+    <style>
+        .one
+        {
+        border: 1px solid black;
+        color:red;
+        } 
+    </style>-->
+    <apex:styleSheet value="{!URLFOR($Resource.gopicss)}" />
+    <apex:pageBlock >
+        <apex:pageBlockTable value="{! accs }" var="a">
+            <apex:column value="{! a.Name }" />
+            <apex:column value="{! a.Industry }" />
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    <table class="one" border="1">
+        <apex:repeat value="{!accs}" var="a">
+            <tr>
+                <td>{!a.name}</td>
+                <td>{!a.Industry}</td>
+            </tr>
+            
+        </apex:repeat>
+    </table>
+    <apex:outputLabel >Document downloaded date : {!Now()}</apex:outputLabel>
+</apex:page>

@@ -1,0 +1,27 @@
+<apex:page controller="SchemaDisplayFieldsByObjectName" >
+    <apex:form >
+        
+        <apex:outputLabel >Search By Object Name: </apex:outputLabel> &nbsp;&nbsp;
+        <apex:selectList size="1" value="{!objName}">
+            <apex:selectOption itemLabel="--Select Object--" itemValue="--Select--"/>
+            <apex:selectOptions value="{!objOptions}"/>
+        </apex:selectList>&nbsp;&nbsp;
+        <apex:commandButton action="{!searchByName}" value="Search" reRender="out" /> &nbsp;&nbsp;
+         <apex:commandButton action="{!searchForMandatoryFields}" value="Search For Manadatory Fields" reRender="outfiled" />
+        <apex:outputPanel >
+            <apex:pageBlock title="{!objName} Object Field Details" id="out">
+                <apex:dataList value="{!fieldOptions}" var="opt"> 
+                    {! opt.label }
+                </apex:dataList>
+            </apex:pageBlock>
+        </apex:outputPanel>
+        
+          <apex:outputPanel >
+            <apex:pageBlock title="{!objName} Object Field Details" id="outfiled">
+                <apex:dataList value="{!fieldOptions}" var="opt"> 
+                    {! opt.label }
+                </apex:dataList>
+            </apex:pageBlock>
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,7 @@
+<!-- use following url to test below example https://c.ap5.visual.force.com/apex/CurrentPageParamReadWrite?Name=Gopi&Phone=9345679 -->
+<apex:page >
+    <h2>Name from Parameter is: </h2> {! $CurrentPage.Parameters.Name }  <br/>
+    <h2>Phone from Parameter in URL is: </h2> {! $CurrentPage.Parameters.Phone }<br/>
+    <h2>ID: {! $CurrentPage.Parameters.ID }</h2>
+    
+</apex:page>

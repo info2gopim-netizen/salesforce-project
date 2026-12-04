@@ -1,0 +1,46 @@
+<!--
+  @description       : Case Closer Popu
+  @author            : ABC
+  @last modified on  : 10-08-2023
+  @Note              : To show popup on case status is closed.
+-->
+<template>
+    <template if:true={isShowModal}>
+        <template if:true={intrctnList}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" >
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"  size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate">{headerLabel}</h2>
+                </header>
+
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p class="slds-float_left" style=" width: 100%;">
+                             Resolution Reason : <span style="font-weight: bold; color:rgb(106 110 113);">{resolutionReason} </span>                       
+                        </p>
+                        </br></br>
+                        <p>{allInterctnResolved}</p>                        
+                            <template iterator:it={intrctnList}>
+                                <td key={it.value.id} >                                 
+                                    <lightning-formatted-url value={it.value.intrctnUrl}  label={it.value.name} target="_parent" ></lightning-formatted-url>
+                                    <template  if:false={it.last}>
+                                        <span style="margin-right: 3px;">, </span>
+                                    </template>                                  
+                                </td>
+                            </template>                        
+                        <p class="slds-align_absolute-center">
+                            <lightning-button variant="brand-outline" label="Yes" title="By selecting 'Yes' Interactions will be marked as 'Resolved' automatically" onclick={handleYesClick} class="slds-m-left_x-small"></lightning-button>
+                            <lightning-button variant="brand-outline" label="No" title="By selecting 'No' you can mark Interactions as 'Resolved' manually" onclick={handleNoClick} class="slds-m-left_x-small"></lightning-button>
+                        </p>
+                </div>       
+            </div>
+        </section>
+    </template>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

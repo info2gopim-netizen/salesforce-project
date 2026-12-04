@@ -1,0 +1,50 @@
+<apex:page controller="SOQL_SearchController">
+    <apex:form >
+        <apex:pageBlock >
+            <table>
+       <!-- When we are using Ajax function with Required account name field..without providing value for Account name 
+           If you are clicking button to search then it will display error. to avoid this we have to use ActionRegion -->
+                         <apex:actionRegion >
+                    <tr>
+                        <td><apex:outputText value="Enter City" /></td>
+                        <td>
+                            <apex:selectList size="1" value="{!searchName}">
+                                <apex:selectOption itemLabel="--Select--" itemValue="--Select--" />
+                                <apex:selectOptions value="{!listAccNameOpts}" />
+                                <apex:actionSupport event="onchange" action="{!doSearch}" reRender="out,msg" status="myStatus" />
+                            </apex:selectList>
+                        </td>
+                    </tr>
+                </apex:actionRegion>
+                <tr>
+                    <td>
+                        <apex:outputText value="Name" />
+                    </td>
+                    <td>
+                        <apex:inputField value="{!objacc.Name}" />
+                    </td>
+                </tr>    
+            </table>
+            &nbsp;&nbsp;
+        </apex:pageBlock>
+        
+        <apex:pageMessages id="msg"/>
+        <apex:outputPanel id="out" >
+            <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <apex:image value="{! $Resource.LoadingImage}" style="height:80px;width:80px" />
+                </apex:facet>
+                <apex:facet name="stop">
+                    <apex:pageBlock title="Render Demo" rendered="{! IF(accList.Size == 0,false,true) }">
+                        <apex:pageBlockTable value="{!accList}" var="acc">
+                            <apex:column value="{!acc.Name}" />
+                            <apex:column value="{!acc.Industry}" />
+                            <apex:column value="{!acc.Type}" />
+                            <apex:column value="{!acc.Phone}" />
+                        </apex:pageBlockTable>
+                    </apex:pageBlock>
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

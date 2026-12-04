@@ -1,0 +1,11 @@
+<apex:page sidebar="false" showHeader="true">
+    
+    <apex:pageBlock title="Account Details">
+        
+        <!-- 'rowsPerPage' attribute must be one of the following values: [10, 25, 50, 100, 200]    -->
+        <apex:enhancedList height="300" rowsPerPage="10" type="Account"/>
+        <apex:enhancedList height="300" rowsPerPage="10" type="Student__C"/>
+        <apex:enhancedList type="Lead" height="300" rowsPerPage="25" id="LeadList" customizable="False" />
+    </apex:pageBlock>
+    
+</apex:page>

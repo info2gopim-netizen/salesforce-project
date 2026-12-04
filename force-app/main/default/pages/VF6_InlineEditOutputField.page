@@ -1,0 +1,11 @@
+<apex:page standardController="Account" >
+    <apex:form >
+        <apex:inlineEditSupport >
+            <apex:outputLabel value="UserName"/><br/>
+            <apex:outputLabel >Password</apex:outputLabel><br/>
+            <apex:outputLabel value="{!Account.Name}" >  {! Account.Name }</apex:outputLabel> <br/>
+            <apex:outputText value="{!Account.Name}" />  <br/>
+            <apex:outputField value="{!Account.Name}" />   <br/>
+        </apex:inlineEditSupport>
+    </apex:form>
+</apex:page>

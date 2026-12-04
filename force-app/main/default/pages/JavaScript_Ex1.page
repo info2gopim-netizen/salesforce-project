@@ -1,0 +1,20 @@
+<apex:page >
+    <apex:form >
+        <script>
+        function show()
+        {
+            alert('Welcome to Java Script');
+        }
+        function displayName()
+        {
+            //var nval =  document.getElementById("one").value;
+            var nval = document.getElementById("{!$Component.one}").value;
+            alert("Hello==>"+nval);
+        }
+        </script><br/>
+        <apex:outputLabel >  Enter Display Text</apex:outputLabel>
+        <apex:inputText id="one" />
+        <apex:commandButton value="Click Me" onclick="show()" />
+        <apex:commandButton value="Display Name" onclick="displayName()" />
+    </apex:form>
+</apex:page>

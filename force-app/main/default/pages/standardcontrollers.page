@@ -1,0 +1,5 @@
+<apex:page standardController="account" >
+  
+ <apex:detail relatedList="false"/>
+ 
+</apex:page>

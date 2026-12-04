@@ -1,0 +1,46 @@
+<apex:page standardStylesheets="false" controller="AnnouncementController" showHeader="TRUE" sidebar="false">
+    <link rel="stylesheet" href="{!URLFOR( $Resource.AnnouncementsAssets, 'assets/css/SLDS.css' )}" />
+    <link rel="stylesheet" href="{!URLFOR( $Resource.AnnouncementsAssets, 'assets/css/Custom.css' )}" />
+    <title>Announcements</title>
+    <apex:outputPanel id="dataPanel" rendered="{!announcList.size > 0}">
+        <apex:repeat value="{!announcList}" var="anncmnt"> 
+            <div id="{{Id}}" class="slds-notification-container">
+                <section class="slds-notification" role="dialog">
+                    <div class="slds-notification__body">
+                        <div class="slds-notification__target slds-media">
+                            <span class="slds-icon_container slds-icon-standard-announcement slds-media__figure" title="Announcement">
+                                <svg class="slds-icon slds-icon--small">
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{!URLFOR( $Asset.SLDS, '/assets/icons/standard-sprite/svg/symbols.svg#announcement')}" />
+                                </svg>
+                            </span>
+                            <div class="slds-media__body" style="background-color: {!IF(anncmnt.Is_Important_Announcement__c==true,'lightblue','')};">
+                                <h2 class="slds-text-heading--small slds-m-bottom--xx-small">
+                                    {!anncmnt.Name}
+                                </h2>
+                                <p>{!anncmnt.Details__c}</p>
+                            </div>
+                        </div>
+                        <!-- <button class="slds-button slds-button_icon slds-button--icon-container slds-notification__close" title="Dismiss" onclick="AnnouncementsApp.eventHandlers.dismissAnnouncement( '{{Id}}' );">
+<svg class="slds-button__icon">
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{!URLFOR( $Asset.SLDS, '/assets/icons/utility-sprite/svg/symbols.svg#close' )}" />
+</svg>
+</button> -->
+                    </div>
+                </section>
+            </div>
+        </apex:repeat>
+    </apex:outputPanel>
+    <apex:outputPanel id="blankPanel" rendered="{!announcList.size == 0}">
+        <div id="divNoAnnouncements" class="slds-box slds-theme_shade">
+            <p>
+                <span class="slds-icon_container slds-icon-utility-info_alt">
+                    <svg class="slds-icon slds-icon-text-default slds-icon_x-small">
+                        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{!URLFOR( $Asset.SLDS, '/assets/icons/utility-sprite/svg/symbols.svg#info_alt')}" />
+                    </svg>
+                </span>
+                No Announcements have been made.
+            </p>
+        </div>
+    </apex:outputPanel>
+    
+</apex:page>

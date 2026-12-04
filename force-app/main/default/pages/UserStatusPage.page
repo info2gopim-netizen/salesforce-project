@@ -1,0 +1,30 @@
+<apex:page showHeader="false" sidebar="false"> 
+    <apex:pageBlock title="User Status">
+        <apex:pageBlockSection columns="1">
+            <b>FirstName: </b>{! $User.FirstName}<br/><br/>
+            <b>LastName: </b>{! $User.LastName}<br/><br/>
+            <b>Username: </b>{! $User.Username}<br/><br/>
+            <b>FullName: </b>{! $User.FirstName & ' ' & $User.LastName}<br/><br/>
+        </apex:pageBlockSection>
+    </apex:pageBlock>
+    <apex:pageBlock >
+      <apex:pageBlockSection title="Variables and Expressions Test">
+          <b> Today's Date is:  </b> {! TODAY() }<br/><br/>
+            <b> Next week it will be:   </b>{! TODAY() + 7 }<br/><br/>
+            <b>The year today is:  </b>{! YEAR(TODAY()) }<br/><br/>
+             <b>The Month of the year is:  </b>{! MONTH(TODAY()) }<br/><br/>
+            <b>Tomorrow will be day number:   </b>{! DAY(TODAY() + 1) }<br/><br/>
+            <b>Let's find a maximum:  </b>{! MAX(1,2,3,4,5,6,5,4,3,2,1) } <br/><br/>
+            <b>The square root of 49 is : </b>{! SQRT(49) }<br/><br/>
+             <b>Concatenation Test : ?  {! $User.FirstName & ' ' & $User.LastName} </b><br/><br/>
+            <b>Is it true?  {! CONTAINS('salesforce.com', 'force.com') } </b><br/>
+      </apex:pageBlockSection>
+    </apex:pageBlock>
+     <apex:pageBlock >
+      <apex:pageBlockSection title="IF Else Test">
+            <b>If Else Test  ==></b> {! if(CONTAINS('MARRIGOPI','GOPI'),'TRUE','FALSE')}<br/><br/>
+            <b>Is it true?  {! CONTAINS('salesforce.com', 'force.com') } </b><br/><br/>
+            <b>If Else Test  ==></b> {! if(CONTAINS('MARRIGOPI','GOPI'),'TRUE','FALSE')}<br/>
+      </apex:pageBlockSection>
+    </apex:pageBlock>
+</apex:page>

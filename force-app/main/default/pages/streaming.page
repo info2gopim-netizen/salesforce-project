@@ -1,0 +1,65 @@
+<apex:page standardStylesheets="false" controller="StreamingController" showHeader="TRUE" sidebar="false">
+    <!--<link rel="stylesheet" type="text/css" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" /> -->
+    <!--Stylesheets-->
+    <link rel="stylesheet" href="{!URLFOR( $Resource.AnnouncementsAssets, 'assets/css/SLDS.css' )}" />
+    <link rel="stylesheet" href="{!URLFOR( $Resource.AnnouncementsAssets, 'assets/css/Custom.css' )}" />
+    <title>Announcements</title>
+    <div class="container">
+                <apex:repeat value="{!announcList}" var="anncmnt"> 
+                    <div id="{{Id}}" class="slds-notification-container">
+                        <section class="slds-notification" role="dialog">
+                            <div class="slds-notification__body">
+                                <a class="slds-notification__target slds-media" href="javascript:void(0);">
+                                    <span class="slds-icon_container slds-icon-standard-announcement slds-media__figure" title="Announcement">
+                                        <svg class="slds-icon slds-icon--small">
+                                            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{!URLFOR( $Asset.SLDS, '/assets/icons/standard-sprite/svg/symbols.svg#announcement')}" />
+                                        </svg>
+                                    </span>
+                                    <div class="slds-media__body">
+                                        <h2 class="slds-text-heading--small slds-m-bottom--xx-small">
+                                            {!anncmnt.Name}
+                                        </h2>
+                                        <p>{!anncmnt.Details__c}</p>
+                                    </div>
+                                </a>
+                               <!-- <button class="slds-button slds-button_icon slds-button--icon-container slds-notification__close" title="Dismiss" onclick="AnnouncementsApp.eventHandlers.dismissAnnouncement( '{{Id}}' );">
+                                    <svg class="slds-button__icon">
+                                        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{!URLFOR( $Asset.SLDS, '/assets/icons/utility-sprite/svg/symbols.svg#close' )}" />
+                                    </svg>
+                                </button> -->
+                            </div>
+                        </section>
+                    </div>
+                </apex:repeat>
+    </div>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.0/jquery.min.js"></script>    
+    <script src="{!URLFOR($Resource.jsUtilities, '/js/json2.js')}"></script>
+    <script src="{!URLFOR($Resource.jsUtilities, '/js/cometd.js')}"></script>
+    <script src="{!URLFOR($Resource.jsUtilities, '/js/jquery.cometd.js')}"></script>
+    <script>
+    // initizlizing Streaming API
+    (function($) {
+        $(document).ready(function() {
+            //Initializing cometd library to cometd endpoint
+            $.cometd.init({
+                url: window.location.protocol + '//' + window.location.hostname + '/cometd/33.0/',
+                requestHeaders: {
+                    Authorization: 'OAuth {!$Api.Session_ID}'
+                },
+                appendMessageTypeToURL : false
+            });
+            
+            // Subscribing to the push topic. 
+            //JSON-encoded data will be returned in the callback each time whenever opportunity is created
+            $.cometd.subscribe('/topic/AllOpenOps', function(message) {
+                if (message.data.event.type == 'created') {
+                    var newOpp =message.data.sobject; 
+                    //Appeding newly created opportunity data to the table of opportunities as last row
+                    /*  $("#oppTable > tbody").append('<tr class="success"><td>'+newOpp.Name+'</td><td>'+newOpp.StageName+'</td><td>'+newOpp.Amount+'</td></tr>'); */
+                }
+            });
+            
+        });
+    })(jQuery)    
+    </script>
+</apex:page>

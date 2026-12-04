@@ -1,0 +1,13 @@
+<!-- https://c.ap5.visual.force.com/apex/MailAttachPDF?Id=0017F000006NEkD -->
+<apex:page standardController="Account" renderAs="PDF">
+
+  <h1>Account Details</h1>
+  
+ <apex:pageBlock >
+      <apex:pageBlockSection >
+        <apex:outputField value="{!account.Name}" /><br/>
+         <apex:outputField value="{!account.Industry}" />
+     </apex:pageBlockSection>
+    </apex:pageBlock>
+
+</apex:page>

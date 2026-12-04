@@ -1,0 +1,11 @@
+<apex:page >
+    <style>
+        .asideText__Test { font-style: italic; }
+    </style>
+    <apex:stylesheet value="{!$Resource.gopicss}"/>
+    
+    <apex:outputText style="font-weight: bold;color:red;" value="This is a Text value" /><br/>
+    <apex:outputText styleClass="asideText__Test" value="This is styleclass test" />
+    
+    <apex:slds />
+</apex:page>

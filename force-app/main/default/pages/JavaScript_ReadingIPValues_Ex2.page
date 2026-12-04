@@ -1,0 +1,23 @@
+<apex:page id="pg" >
+    <apex:form id="fm" >
+        <apex:pageBlock id="pb">
+            Enter Age: <apex:inputText id="age"></apex:inputText>
+        </apex:pageBlock>
+        Enter Name <apex:inputText id="name" onchange="demo()"></apex:inputText>
+        <script>
+        function show()
+        {
+            var myName = document.getElementById('{!$Component.name}').value;
+            var ageVal = document.getElementById('{!$Component.pb.age}').value;
+            alert(myName+'==='+ageVal);
+        }
+        function demo()
+        {
+            var myName = document.getElementById('pg:fm:name').value;
+            var ageVal = document.getElementById('pg:fm:pb:age').value;
+            alert(myName+'==='+ageVal);
+        }
+        </script>
+        
+    </apex:form>
+</apex:page>

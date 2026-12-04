@@ -1,0 +1,26 @@
+<apex:page sidebar="false" showHeader="false" standardController="Account" >
+<apex:pageblock title="Account Details" >
+   <apex:pageBlockSection >
+     <!-- <b>Account Name:  </b> {! Account.Name} 
+    <apex:detail relatedList="false"/>  
+    <apex:relatedList list="Contacts"/>-->
+    
+    <apex:outputField value="{!Account.Name}"/>
+    <apex:outputField value="{!Account.Phone}"/>
+    <apex:outputField value="{!Account.Industry}"/>
+    <apex:outputField value="{!Account.AnnualRevenue}"/>
+    <apex:outputField value="{!Account.AccountSource}"/>
+    <apex:outputField value="{!Account.Ownership}"/>
+   </apex:pageBlockSection>
+</apex:pageblock>
+
+<apex:pageBlock title="Contacts">
+  <apex:pageBlockTable value="{!Account.Contacts}" var="contact">
+   <apex:column value="{!contact.Name}"/>
+   <apex:column value="{!contact.Phone}"/>
+    <apex:column value="{!contact.Title}"/>
+  </apex:pageBlockTable>
+</apex:pageBlock>
+
+ <apex:relatedList list="Opportunities"/>
+</apex:page>

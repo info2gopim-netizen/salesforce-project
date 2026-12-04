@@ -1,0 +1,15 @@
+<apex:page controller="WrapperDemoClass">
+    <apex:form >
+        <apex:pageBlock title="Wrapper Demo">
+            <apex:pageBlockTable value="{!ListAccouts}" var="a">
+                <apex:column headerValue="Select">
+                    <apex:inputCheckbox value="{!a.isChecked}" />
+                </apex:column>
+                <apex:column headerValue="Name" value="{!a.acc.Name}" />
+                <apex:column headerValue="Industry" value="{!a.acc.Industry}" />
+                <apex:column headerValue="Contact" value="{!a.acc.Phone}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

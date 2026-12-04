@@ -1,0 +1,20 @@
+<apex:page controller="SOQLExample1">
+    <apex:form >
+        <apex:pageBlock title="SOQL Results">
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton action="{! getAllRecords}" value="AllRecords"/>
+                <apex:commandButton action="{! getOffsetRecords }" value="Offset"/>
+                <apex:commandButton action="{! getLimit }" value="Limit"/>
+                <apex:commandButton action="{! getDeletedRecords}" value="Deleted Records"/>
+                <apex:commandButton action="{! getAscOrderByName }" value="OrderByAsc"/>
+                <apex:commandButton action="{! getDescOrderByIndustry }" value="OrderByDesc"/>
+                <apex:commandButton action="{! getPageNation }" value="Pagination"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockTable value="{! accs }" var="a">
+                <apex:column value="{! a.Name }"/>
+                <apex:column value="{! a.Industry}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

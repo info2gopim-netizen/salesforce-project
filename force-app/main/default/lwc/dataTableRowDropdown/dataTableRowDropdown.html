@@ -1,0 +1,16 @@
+<template>
+    <lightning-card variant="Narrow" title="DataTable Demo" icon-name="standard:contact">
+        <div class="slds-p-around_large">
+            <lightning-datatable key-field="id" 
+                data={contactData} 
+                show-row-number-column 
+                hide-checkbox-column
+                onrowaction={handleRowAction}
+                columns={columnsList}></lightning-datatable>
+        </div>
+        <div slot="footer">
+            <lightning-badge label="Datatable"></lightning-badge>
+        </div>
+    </lightning-card>
+    
+</template>

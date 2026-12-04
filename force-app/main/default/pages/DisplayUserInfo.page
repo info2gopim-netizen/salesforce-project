@@ -1,0 +1,10 @@
+<apex:page >
+   <apex:pageBlock title="User Status">
+        <apex:pageBlockSection columns="1">
+            <b>FirstName: </b>{! $User.FirstName}<br/><br/>
+            <b>LastName: </b>{! $User.LastName}<br/><br/>
+            <b>Username: </b>{! $User.Username}<br/><br/>
+            <b>FullName: </b>{! $User.FirstName & ' ' & $User.LastName}<br/><br/>
+        </apex:pageBlockSection>
+    </apex:pageBlock>
+</apex:page>

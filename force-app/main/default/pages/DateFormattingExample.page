@@ -1,0 +1,19 @@
+<apex:page standardController="Account">
+      <apex:outputText style="font-style:italic;color:blue;" value="This is {0} text with {1}.">
+       <apex:param value="my"/>
+       <apex:param value="arguments"/>
+    </apex:outputText>
+    <br/>
+    <apex:outputText value="The unformatted time right now is: {! NOW() }" />
+    <br/>
+    <apex:outputText value="The formatted time right now is:
+                            {0,date,yyyy.MM.dd G 'at' HH:mm:ss z}">
+        <apex:param value="{! NOW() }" />
+    </apex:outputText>
+    
+    <br/>
+    It is worth:
+<apex:outputText value="{0, number, 000,000.00}">
+       <apex:param value="{!Account.AnnualRevenue}" />
+ </apex:outputText>
+</apex:page>

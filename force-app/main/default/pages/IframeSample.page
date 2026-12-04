@@ -1,0 +1,6 @@
+<apex:page >
+    <apex:sectionHeader title="VFPage" subtitle="InsertPage" />
+    <apex:form >
+       <apex:iframe frameborder="false" height="450px"  scrolling="true" src="https://mgr-dev-ed--c.ap5.visual.force.com/apex/VF8_PickList" />
+    </apex:form>
+</apex:page>

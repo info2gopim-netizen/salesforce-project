@@ -1,0 +1,44 @@
+<template>
+    <lightning-card title="Opportunity Priority Board" icon-name="standard:opportunity">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-m-bottom_small">
+                <lightning-button
+                    label="Refresh"
+                    title="Refresh opportunities"
+                    icon-name="utility:refresh"
+                    variant="neutral"
+                    onclick={handleRefresh}
+                    disabled={isLoading}
+                ></lightning-button>
+            </div>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <div class="slds-is-relative board">
+                <template lwc:if={isLoading}>
+                    <lightning-spinner alternative-text="Loading opportunities" size="medium"></lightning-spinner>
+                </template>
+
+                <template lwc:if={hasOpportunities}>
+                    <lightning-datatable
+                        key-field="id"
+                        data={opportunities}
+                        columns={columns}
+                        hide-checkbox-column
+                        column-widths-mode="auto"
+                    ></lightning-datatable>
+                </template>
+                <template lwc:elseif={showEmpty}>
+                    <div class="slds-align_absolute-center slds-text-color_weak slds-p-vertical_large">
+                        No opportunities to display.
+                    </div>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

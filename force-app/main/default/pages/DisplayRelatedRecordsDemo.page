@@ -1,0 +1,20 @@
+<!-- https://mgr-dev-ed--c.ap5.visual.force.com/apex/DisplayRelatedRecordsDemo?Id=0017F000006NEkA -->
+<apex:page standardController="Account">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockSection >
+                <apex:outputField value="{!account.Name}"/>
+            </apex:pageBlockSection><br/><br/>
+             <b>Contact List</b><br/>
+              <apex:pageBlockTable value="{!account.Contacts}" var="cons">
+                <apex:column value="{!cons.LastName}" />
+                <apex:column value="{!cons.FirstName}" />
+            </apex:pageBlockTable><br/><br/>
+             <b>Opportunities List</b><br/>
+              <apex:pageBlockTable value="{!account.Opportunities}" var="ops">
+                <apex:column value="{!ops.Name}" />
+                <apex:column value="{!ops.amount}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

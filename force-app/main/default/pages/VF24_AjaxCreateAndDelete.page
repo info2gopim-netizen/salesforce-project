@@ -1,0 +1,20 @@
+<apex:page >
+    <script src="../../soap/ajax/40.0/connection.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+    
+    var result = sforce.connection.login("gopimarri@sfdc.com","gopi12345OmGPJkXOUbAVYp8YZUVOa6tr");
+    sforce.connection.sessionId = result.sessionId;
+    var acc = new sforce.SObject("Account");
+    acc.Name = 'Ajax Create Test';
+    acc.Industry = 'Banking';
+    var createdrec = sforce.connection.create([acc]);
+    alert(createdrec);
+    acc.Id = createdrec[0].id;
+    acc.Name = 'Updated Ajax record';
+    var updaterec = sforce.connection.update([acc]);
+    
+    alert(updaterec);
+    
+    </script>
+</apex:page>

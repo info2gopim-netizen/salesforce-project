@@ -1,0 +1,20 @@
+<apex:page controller="REST_WSCalloutJSONResponseParseMethod2" tabStyle="Contact">
+    <apex:form >
+        <apex:pageBlock title="Conact details from REST web service response">
+            <apex:pageBlockTable value="{!listConsWrapper}" var="ct" >
+                <apex:column headerValue="Select">
+                    <apex:inputCheckbox value="{!ct.isChecked}"/>
+                </apex:column>
+                <apex:column headerValue="CID" value="{!ct.contID}"/>
+                <apex:column headerValue="Contact Name" value="{!ct.cname}"/>
+                <apex:column headerValue="Email ID" value="{!ct.cemailID}"/>
+                <apex:column headerValue="Gender" value="{!ct.gender}"/>
+                <apex:column headerValue="Phone" value="{!ct.phone}"/>
+                <apex:column headerValue="Mail Address" value="{!ct.address}"/>            
+            </apex:pageBlockTable>
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Insert Selected Values" action="{!doSave}" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

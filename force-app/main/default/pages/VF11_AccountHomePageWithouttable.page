@@ -1,0 +1,4 @@
+<apex:page standardController="Account" recordSetVar="items" >
+    <apex:sectionHeader title="Home" subtitle="Accounts" help="Help for this Page?" printUrl="/apex/VF11_AccountHomePageWithouttable" />
+    <apex:listViews type="Account"/>
+</apex:page>

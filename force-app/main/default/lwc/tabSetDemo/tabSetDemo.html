@@ -1,0 +1,277 @@
+<template>
+    <lightning-card title="LWC Fundamentals">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="Welcome" value="1" onactive={handleActive}>
+                    <c-hello-world></c-hello-world>
+                </lightning-tab>
+                <lightning-tab label="ConditionalView" value="2">
+                    <c-if-else-demo></c-if-else-demo>
+                </lightning-tab>
+                <lightning-tab label="ForLoop" value="3">
+                    <c-for-loop-demo></c-for-loop-demo>
+                </lightning-tab>
+                <lightning-tab label="LifeCycleHooks" value="4">
+                    <c-life-cycle-hooks-demo-two></c-life-cycle-hooks-demo-two>
+                </lightning-tab>
+                <lightning-tab label="ApexMap" value="5">
+                    <c-apex-map></c-apex-map>
+                </lightning-tab>
+                <lightning-tab label="ApexMap2" value="6">
+                    <c-l-w-c-map></c-l-w-c-map>
+                </lightning-tab>
+                <lightning-tab label="Calculator" value="7">
+                    <c-calculator></c-calculator>
+                </lightning-tab>
+                <lightning-tab label="Calculator" value="8">
+                    <c-fullcalculator></c-fullcalculator>
+                </lightning-tab>
+                      
+                <lightning-tab label="LWCIF" value="9">
+                    <c-lwc-if-demo></c-lwc-if-demo>
+                </lightning-tab>
+                <lightning-tab label="Addition" value="10">
+                    <c-basics-welcome-demo></c-basics-welcome-demo>
+                </lightning-tab>
+                <lightning-tab label="DynamicCSS" value="11">
+                    <c-dynamic-c-s-s></c-dynamic-c-s-s>
+                </lightning-tab>
+                <lightning-tab label="DisplayMetadata" value="12">
+                    <c-custom-metadata-display-demo></c-custom-metadata-display-demo>
+                </lightning-tab>
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="Apex Classe Scenarios">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="ApexWithOutParam" value="1" onactive={handleActive}>
+                    <c-calling-apex-without-params></c-calling-apex-without-params>
+                </lightning-tab>
+                <lightning-tab label="ApexWithOutParam2" value="2">
+                    <c-calling-apex-without-parameter-demo></c-calling-apex-without-parameter-demo>
+                </lightning-tab>
+                <lightning-tab label="ApexWithParam" value="3">
+                    <c-call-apex-method-with-parameter></c-call-apex-method-with-parameter>
+                </lightning-tab>
+                <lightning-tab label="ApexWithParam2" value="4">
+                    <c-calling-apex-with-parameter-demo></c-calling-apex-with-parameter-demo>
+                </lightning-tab>
+                <lightning-tab label="ApexWithParam3" value="5">
+                    <c-call-apex-with-parameter-demo-two></c-call-apex-with-parameter-demo-two>
+                </lightning-tab>
+                <lightning-tab label="Imperative" value="6">
+                    <c-calling-apex-with-imperative></c-calling-apex-with-imperative>
+                </lightning-tab>
+                <lightning-tab label="Imperative With Param" value="7">
+                    <c-calling-apex-imperative-with-parameter-demo></c-calling-apex-imperative-with-parameter-demo>
+                </lightning-tab>
+                <lightning-tab label="Async And Await" value="8">
+                    <c-call-apex-with-asyn-and-await-demo></c-call-apex-with-asyn-and-await-demo>
+                </lightning-tab>
+
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="Metadata Components">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="Apex Explorer" value="1">
+                    <c-apex-class-explorer></c-apex-class-explorer>
+                </lightning-tab>
+                <lightning-tab label="BatchProgressIndicator" value="2">
+                    <c-batch-progress-indicator></c-batch-progress-indicator>
+                </lightning-tab>
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="Advanced Components">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="EditMember" value="1">
+                    <c-edit-member-demo></c-edit-member-demo>
+                </lightning-tab>
+                <lightning-tab label="ResultScreen" value="2">
+                    <c-search-result></c-search-result>
+                </lightning-tab>
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="LWC Basics Demo Part 1">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="Interest Calculator" value="1">
+                    <c-intrest-calculator> </c-intrest-calculator>
+                </lightning-tab>
+
+                <lightning-tab label="File Upsload" value="2">
+                    <c-upload-file-and-create-records></c-upload-file-and-create-records>
+                </lightning-tab>
+                <lightning-tab label="Progress Bar Example" value="3">
+                    <c-progress-bar-demo></c-progress-bar-demo>
+                </lightning-tab>
+
+                <lightning-tab label="Insert Account" value="4">
+                    <c-insert-account-lwc></c-insert-account-lwc>
+                </lightning-tab>
+
+                <lightning-tab label="Session and Local Storage" value="5">
+                    <c-session-and-local-storage-demo></c-session-and-local-storage-demo>
+                </lightning-tab>
+                <lightning-tab label="Vertical Navigation" value="6">
+                    <c-lwc-vertical-navigation-app></c-lwc-vertical-navigation-app>
+                </lightning-tab>
+
+                <lightning-tab label="Notification" value="7">
+                    <c-lightning-notifications></c-lightning-notifications>
+                </lightning-tab>
+
+                <lightning-tab label="NavigationMixin" value="8">
+                    <c-navigation-mixin-demo></c-navigation-mixin-demo>
+                </lightning-tab>
+                <lightning-tab label="ListViewDemo" value="9">
+                    <c-list-view-custom-demo></c-list-view-custom-demo>
+                </lightning-tab>
+                <lightning-tab label="PdfPreview" value="10">
+                    <c-file-preview-and-downloads></c-file-preview-and-downloads>
+                </lightning-tab>
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="LWC DataTable Demos">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="DataTable RowAction" value="1">
+                    <c-data-table-row-action-pop-up></c-data-table-row-action-pop-up>
+                </lightning-tab>
+                <lightning-tab label="TreeGrid with Search" value="2">
+                    <c-tree-grid-with-search></c-tree-grid-with-search>
+                </lightning-tab>
+                <lightning-tab label="WithAction" value="3">
+                    <c-data-table-action-demo></c-data-table-action-demo>
+                </lightning-tab>
+                <lightning-tab label="JSONTable" value="4">
+                    <c-json-handler-demo></c-json-handler-demo>
+                </lightning-tab>
+                <lightning-tab label="RowActions" value="5">
+                    <c-datatable-row-actions></c-datatable-row-actions>
+                </lightning-tab>
+                <lightning-tab label="TreeGrid" value="6">
+                    <c-tree-grid-demo></c-tree-grid-demo>
+                </lightning-tab>
+                <lightning-tab label="multidata" value="7">
+                    <c-datatablewithselectiondemo></c-datatablewithselectiondemo>
+                </lightning-tab>
+                
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="LWC Basics Demo Part 2">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="AddressDemo" value="1">
+                    <c-address-demo></c-address-demo>
+                </lightning-tab>
+                <lightning-tab label="JSON Uploader" value="2">
+                    <c-json-file-uploader></c-json-file-uploader>
+                </lightning-tab>
+                <lightning-tab label="SpinnerDemo" value="3">
+                    <c-spinner-demo></c-spinner-demo>
+                </lightning-tab>
+                <lightning-tab label="SpinnerDemo2" value="4">
+                    <c-lwc-spinner></c-lwc-spinner>
+                </lightning-tab>
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="Events Parent To Child and Child To Parent Communication">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="LMS" value="1">
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="12" padding="around-small" small-device-size="6" medium-device-size="6" large-device-size="6">
+                            <c-publisher-component></c-publisher-component>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12" padding="around-small" small-device-size="6" medium-device-size="6" large-device-size="6">
+                            <c-subscribe-component></c-subscribe-component>
+                        </lightning-layout-item>              
+                    </lightning-layout>        
+                </lightning-tab>
+                <lightning-tab label="PubSub" value="2">
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="12" padding="around-small" small-device-size="6" medium-device-size="6" large-device-size="6">
+                            <c-my-publisher></c-my-publisher>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12" padding="around-small" small-device-size="6" medium-device-size="6" large-device-size="6">
+                            <c-my-subscriber></c-my-subscriber>
+                        </lightning-layout-item>              
+                    </lightning-layout>  
+                    
+                </lightning-tab>
+                <lightning-tab label="BubbleAndComposeListener" value="3">
+                    <c-bubbleup-grand-parent-addlistener></c-bubbleup-grand-parent-addlistener>
+                </lightning-tab>
+                <lightning-tab label="BubbleAndCompose" value="4">
+                    <c-bubbleup-grand-parent></c-bubbleup-grand-parent>
+                </lightning-tab>
+                <lightning-tab label="CustomEventDemo1" value="5">
+                    <c-custom-event-player-parent></c-custom-event-player-parent>
+                </lightning-tab>
+                <lightning-tab label="CustomEventDemo2" value="6">
+                    <c-customevent-create-contact-parent></c-customevent-create-contact-parent>
+                </lightning-tab>
+                <lightning-tab label="ParentChild" value="7">
+                    <c-parent-component-demo></c-parent-component-demo>
+                </lightning-tab>
+                <lightning-tab label="LifeCycleHook" value="8">
+                    <c-llifecycle-hooks-demo></c-llifecycle-hooks-demo>
+                </lightning-tab>
+                <lightning-tab label="LifeCycleHook2" value="9">
+                    <c-life-cycle-hooks-demo-two></c-life-cycle-hooks-demo-two>
+                </lightning-tab>
+              
+                
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="Search Functionalities">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="Account Search" value="1">
+                    <c-account-search></c-account-search>
+                </lightning-tab>
+                <lightning-tab label="SearchContacts" value="2">
+                    <c-search-by-contact-component></c-search-by-contact-component>
+                </lightning-tab>
+             
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+    <lightning-card title="Lazy Loading Demos">
+        <!--Group Of lightning Tab Set-->
+        <lightning-tabset active-tab-value={activeTab}>
+            <div class="slds-m-around_x-small">
+                <lightning-tab label="Lazy Loading " value="1">
+                    <c-lazy-loading-l-w-c-demo></c-lazy-loading-l-w-c-demo>
+                </lightning-tab>
+                <lightning-tab label="Lazy Loading Asyn and Await " value="2">
+                    <c-lazy-loading-with-async-and-await></c-lazy-loading-with-async-and-await>
+                </lightning-tab>
+                <lightning-tab label="Promise All " value="3">
+                    <c-promise-all-example></c-promise-all-example>
+                </lightning-tab>
+                
+            </div>
+        </lightning-tabset>
+    </lightning-card>
+
+</template>

@@ -1,0 +1,36 @@
+<apex:page controller="REST_ParseXMLResponse2" >
+    <apex:form >
+        <apex:pageMessages />
+        <apex:outputText value="Enter InvoiceID" style="font-size:15px;" /> &nbsp;&nbsp; <apex:inputText value="{!searchId}" /> &nbsp;&nbsp;
+        <apex:commandButton value="Search with CustomerId" action="{!searchByCustId}" />
+        <apex:pageBlock title="Please Enter Item ID">
+            <apex:dataTable value="{!itemlist}" var="cust"  width="1050px" bgcolor="LightSteelBlue">
+                <apex:column headerValue="Invoice ID">
+                    <apex:pageBlockTable value="{!cust.inId}" var="i">
+                        <apex:column value="{!i}" />
+                    </apex:pageBlockTable>
+                </apex:column>
+                <apex:column headerValue="Item Value">
+                    <apex:pageBlockTable value="{!cust.item}" var="i">
+                        <apex:column value="{!i}" />
+                    </apex:pageBlockTable>
+                </apex:column>
+                <apex:column headerValue="Product Id">
+                    <apex:pageBlockTable value="{!cust.prodId}" var="i">
+                        <apex:column value="{!i}" />
+                    </apex:pageBlockTable>
+                </apex:column>
+                <apex:column headerValue="Quantity">
+                    <apex:pageBlockTable value="{!cust.qty}" var="i">
+                        <apex:column value="{!i}" />
+                    </apex:pageBlockTable>
+                </apex:column>
+                <apex:column headerValue="Cost">
+                    <apex:pageBlockTable value="{!cust.cost}" var="i">
+                        <apex:column value="{!i}" />
+                    </apex:pageBlockTable>
+                </apex:column>
+            </apex:dataTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

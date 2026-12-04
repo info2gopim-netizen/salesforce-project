@@ -1,0 +1,39 @@
+<apex:page controller="SOSLDynamicSearch" >
+    <apex:form >
+        <apex:pageBlock title="SOSL Basic Search">
+            <apex:pageMessages />
+            <apex:pageBlockSection >
+                <apex:pageBlockSectionItem helpText="Will search multiple objects">
+                    <apex:outputLabel value="Enter SearchValue ">
+                        <apex:inputText value="{! searchVal }" />
+                    </apex:outputLabel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton action="{! dynamicSOSLSearch }" value="Dynamic SOSL Search"  />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Account" rendered="{! !ISNULL(accs)}">
+            <apex:pageBlockTable value="{! accs }" var="a">
+                <apex:column value="{! a.Name }" />
+                <apex:column value="{! a.Industry }" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Contacts" rendered="{! !ISNULL(cons)}">
+            <apex:pageBlockTable value="{! cons }" var="c">
+                <apex:column value="{! c.FirstName }" />
+                <apex:column value="{! c.LastName }" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Opportunities" rendered="{! !ISNULL(ops)}">
+            <apex:pageBlockTable value="{! ops }" var="o">
+                <apex:column value="{! o.Name }" />
+                <apex:column value="{! o.stageName }" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

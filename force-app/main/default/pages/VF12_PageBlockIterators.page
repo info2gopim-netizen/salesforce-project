@@ -1,0 +1,30 @@
+<apex:page standardController="Account" recordSetVar="Items">
+    <apex:form >
+        <apex:pageBlock title="PageBlock Table">
+            <apex:pageBlockTable value="{!Items }" var="a">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="PageBlock Data Table">
+            <apex:dataTable value="{! Items }" var="a">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="PageBlock Data List">
+            <apex:dataList value="{! Items }" var="a">
+                {! a.Name }
+            </apex:dataList>
+        </apex:pageBlock>
+        <apex:pageBlock title="PageBlock Repeat">
+            <apex:repeat value="{! Items }" var="a">
+                {! a.Name }
+            </apex:repeat>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

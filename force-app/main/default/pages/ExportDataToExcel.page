@@ -1,0 +1,12 @@
+<apex:page controller="ExportDataToExcel" contentType="application/vnd.ms-excel#AllOpportunities.xls" cache="true">
+    <apex:pageBlock title="List Of Opportunities">
+        <apex:pageBlockTable value="{!oppsList}" var="oppt">
+            <apex:column value="{!oppt.Name}" />
+            <apex:column value="{!oppt.AccountId}" />
+            <apex:column value="{!oppt.Account.name}" />
+            <apex:column value="{!oppt.Amount}" />
+            <apex:column value="{!oppt.StageName}" />
+            <apex:column value="{!oppt.CloseDate}" />
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+</apex:page>

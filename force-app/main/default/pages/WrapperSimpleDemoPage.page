@@ -1,0 +1,16 @@
+<apex:page controller="WrapperSimpleDemo" >
+    <apex:form >
+        <apex:pageBlock title="Wrapper Class Accounts">
+            <apex:pageBlockTable value="{!listTableRow}" var="con">
+                <apex:column value="{!con.accountName}">
+                    <apex:facet name="header">Account Name</apex:facet>
+                </apex:column>
+                <apex:column value="{!con.name}">
+                     <apex:facet name="header">Contact Name</apex:facet>
+                </apex:column>
+                <apex:column value="{!con.phone}" />
+                <apex:column value="{!con.Email}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

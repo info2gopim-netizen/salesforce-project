@@ -1,0 +1,27 @@
+<apex:page controller="SOSLQueryPageBlock" >
+    <apex:form >
+        <apex:actionFunction name="af_reRenderSearchBlock" reRender="searchBlock"/>
+        
+        <apex:pageBlock id="searchBlock" >
+            
+            <apex:pageBlockButtons location="top">
+                <input type="button" class="btn" value="Search" onclick="af_reRenderSearchBlock()"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection collapsible="false" columns="1">
+                <apex:pageBlockSectionItem helpText="Will search multiple objects">
+                    <apex:outputLabel for="searchParam">Search String</apex:outputLabel>
+                    <apex:inputText id="searchParam" value="{!searchText}"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection collapsible="false" columns="1" title="Results" rendered="{!searchResults.size > 0}">
+                <apex:repeat value="{!searchResults}" var="row">
+                    {!row.sObjectTypeName} - {!row.record['Name']}, 
+                </apex:repeat>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

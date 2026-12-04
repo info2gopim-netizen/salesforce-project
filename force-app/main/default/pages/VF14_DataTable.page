@@ -1,0 +1,60 @@
+<apex:page standardController="Account" recordSetVar="Items" sidebar="true">
+    <apex:form >
+        <apex:pageBlock title="DataTable">
+            <apex:dataTable value="{! Items }" var="a">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+       <apex:pageBlock title="DataTable Columns">
+            <apex:dataTable value="{! Items }" var="a" rules="Cols">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="DataTable Rows">
+            <apex:dataTable value="{! Items }" var="a" rules="rows">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="DataTable Rows and Columns">
+            <apex:dataTable value="{! Items }" var="a" rules="all">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+          <apex:pageBlock title="DataTable Border">
+            <apex:dataTable value="{! Items }" var="a" border="2" bgcolor="lightgreen">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="DataTable Rows and Columns and border">
+            <apex:dataTable value="{! Items }" var="a" rules="all" frame="box">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+           <apex:pageBlock title="DataTable Border">
+            <apex:dataTable value="{! Items }" var="a"  border="1" cellpadding="10" cellspacing="20" >
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:dataTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

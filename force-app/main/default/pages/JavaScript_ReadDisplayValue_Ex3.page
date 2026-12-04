@@ -1,0 +1,28 @@
+<apex:page id="pg" >
+    <script>
+    function show()
+    {
+        var name = document.getElementById('{!$Component.fm.pb.pbs1.one}').value;
+        document.getElementById('pg:fm:pb:pbs2:two').value=name;
+        document.getElementById('pg:fm:pb:pbs2:three').innerHTML =name;
+        alert(name);
+    }
+    function demo()
+    {
+        alert('Onclick Test');
+    }
+    </script>
+    <apex:form id="fm" >
+        <apex:pageBlock id="pb">
+            <apex:pageBlockSection id="pbs1">
+                Enter Name: <apex:inputText id="one"/>
+            </apex:pageBlockSection>
+            <hr/>
+            <apex:pageBlockSection id="pbs2">
+                Entered Name is : <apex:inputText id="two"/><br/>
+                Entered Name is :<apex:outputLabel id="three"/><br/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        <apex:commandButton value="click to show value" onclick="demo()" oncomplete="show()" />
+    </apex:form>
+</apex:page>

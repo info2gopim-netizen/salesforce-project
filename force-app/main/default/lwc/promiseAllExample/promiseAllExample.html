@@ -1,0 +1,29 @@
+<template>
+    <lightning-button label="Fetch Data" onclick={handleFetchData}></lightning-button>
+
+    <template if:true={accounts}>
+        <h2>Accounts:</h2>
+        <ul>
+            <template for:each={accounts} for:item="account">
+                <li key={account.Id}>
+                    <strong>{account.Name}</strong> - {account.Phone} - {account.Industry}
+                </li>
+            </template>
+        </ul>
+    </template>
+
+    <template if:true={contacts}>
+        <h2>Contacts:</h2>
+        <ul>
+            <template for:each={contacts} for:item="contact">
+                <li key={contact.Id}>
+                    <strong>{contact.Name}</strong> - {contact.Email} - {contact.Phone}
+                </li>
+            </template>
+        </ul>
+    </template>
+
+    <template if:true={error}>
+        <p class="error">{error.body.message}</p>
+    </template>
+</template>

@@ -1,0 +1,26 @@
+<apex:page standardController="Account">
+    <apex:form >
+        Account Industry(inputText):<apex:inputText value="{! Account.Industry }" /> <br/>
+        Account Industry(inputField):<apex:inputField value="{! Account.Industry }" /> <br/>
+        <apex:pageBlock title="My Inputfields Block">
+            Account Industry(inputText):<apex:inputText value="{! Account.Industry }" /> <br/>
+            Account Industry(inputField):<apex:inputField value="{! Account.Industry }" /> <br/>
+            <apex:pageBlockSection title="My Section">
+                Account Industry(inputText):<apex:inputText value="{! Account.Industry }" /> <br/>
+                Account Industry(inputField):<apex:inputField value="{! Account.Industry }" /> 
+                <apex:pageBlockSectionItem labelTitle="My Item" >
+                    <apex:inputText value="{! Account.Industry }" /> 
+                    <apex:inputField value="{! Account.Industry }" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock><br/><br/><br/>
+        Input Text: <apex:inputText /> <br/>
+        Account Name(inputField):<apex:inputField value="{! Account.Name }" /> <br/>
+        Account Industry(inputField):<apex:inputField value="{! Account.Industry }" /> <br/>
+        Account Industry(inputText):<apex:inputText value="{! Account.Industry }" /> <br/>
+        Account Name(inputSecret):<apex:inputSecret value="{! Account.Name }" /> <br/>
+        Account Name(inputHidden):  <apex:inputHidden value="{! Account.Name }" /> <br/>
+        Checkbox : <apex:inputCheckbox />  <br/>
+        Input Area: <apex:inputTextarea cols="20" rows="3" value="{! Account.Name}" /><br/>
+    </apex:form>
+</apex:page>

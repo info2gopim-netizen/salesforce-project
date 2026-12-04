@@ -1,0 +1,19 @@
+<!-- https://mgr-dev-ed--c.ap5.visual.force.com/apex/CurrentPageURLParamRead?Id=0017F000006NEkA&cid=0037F000003BhSH -->
+<apex:page standardController="Account">
+    <apex:pageBlock title="Hello {!$User.FirstName}">
+        You are displaying values from the <b>{!account.name}</b> account and seperate contact that is specified by a query string parameter.
+    </apex:pageBlock>
+    <apex:pageBlock title="Contacts">
+        <apex:dataTable value="{!account.contacts}" var="c" cellpadding="4" border="1">
+            <apex:column >
+                <apex:facet name="header">Name</apex:facet>
+                {!c.Name}
+            </apex:column>
+              <apex:column >
+                <apex:facet name="header">Phone</apex:facet>
+                {!c.Phone}
+            </apex:column>
+        </apex:dataTable>
+    </apex:pageBlock>
+    <apex:detail subject="{!$CurrentPage.parameters.cid}" relatedList="false" title="false" />
+</apex:page>

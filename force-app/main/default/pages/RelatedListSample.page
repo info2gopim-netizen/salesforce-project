@@ -1,0 +1,11 @@
+<apex:page standardController="Account" >
+<apex:pageBlock >
+you are looking at som realted list for Account Name ==> {!Account.Name}
+   </apex:pageBlock>
+    <apex:relatedList list="Opportunities"/>
+     <apex:relatedList list="Contacts">
+         <apex:facet name="header">Titles can be overridden with facets.</apex:facet>
+    </apex:relatedList>
+    <apex:relatedList list="cases" title="Cases Title from title attribute"/>
+
+</apex:page>

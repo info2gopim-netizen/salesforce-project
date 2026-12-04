@@ -1,0 +1,3 @@
+<apex:page controller="IPAddress" >
+    Your Login IP Address : {!myIPAddress}
+</apex:page>

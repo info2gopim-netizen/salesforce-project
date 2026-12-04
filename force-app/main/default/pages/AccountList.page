@@ -1,0 +1,12 @@
+<apex:page standardController="Account" recordSetVar="accounts">
+    
+    <apex:form >
+        <apex:repeat value="{!accounts}" var="a" >
+            <li>
+                <apex:outputLink value="/{!a.Id}">
+                    <apex:outputText value="{!a.name}" />
+                </apex:outputLink>
+            </li>
+        </apex:repeat>
+    </apex:form>
+</apex:page>

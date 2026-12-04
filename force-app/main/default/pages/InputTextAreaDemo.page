@@ -1,0 +1,27 @@
+<apex:page >
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+        <script>
+            var app = angular.module('myApp', []);
+        app.controller('myCtrl', function($scope) {
+            $scope.maxLength = 11;        
+        });
+        </script>
+        <style type="text/css">
+            .theLabel {vertical-align: top;}
+            .theP {margin-left: 10%;}
+            .title {margin-left: 30%;}
+        </style>
+    </head>
+    <h2 class="title">Character Count in Visualforce </h2><br/><br/>
+    
+    <apex:form html-ng-app="myApp" html-ng-controller="myCtrl"> 
+        
+        <apex:outputLabel styleClass="theLabel">Enter your text here: </apex:outputLabel>
+        <apex:inputTextarea cols="20" rows="3" html-ng-model="txt" html-maxlength="11"/> <br/>
+        <span class="theP"><apex:outputText >{{maxLength - txt.length}} characters remainning</apex:outputText></span> <br></br><br></br>
+        
+        <apex:outputLabel styleClass="theLabel">Enter your text here: </apex:outputLabel>
+        <apex:inputTextarea cols="20" rows="3" html-maxlength="11"/> <br/>
+    </apex:form>
+</apex:page>

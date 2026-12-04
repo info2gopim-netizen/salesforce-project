@@ -1,0 +1,5 @@
+<!-- https://mgr-dev-ed--c.ap5.visual.force.com/apex/SectionHeaderSample?Id=0067F000002Bb1H -->
+<apex:page standardController="Opportunity" tabStyle="Opportunity" sidebar="false">
+    <apex:sectionHeader title="One of Your Opportunities" subtitle="Exciting !"/>
+    <apex:detail subject="{!opportunity.ownerId}" relatedList="false" title="false"/>
+</apex:page>

@@ -1,0 +1,10 @@
+<apex:page controller="GetAllApexClasses">
+    <apex:form >
+
+        <apex:pageBlock title="List OF Appex Classess in Organization">
+            <apex:pageBlockTable value="{! apexClasses }" var="c">
+                <apex:column value="{! c.Name }" /> 
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,34 @@
+<template>
+    <lightning-card variant="Narrow" title="Interest Calculator" icon-name="standard:account">
+        <div class="slds-m-around_small">
+            <strong>Total Amount Interest is : {intrestAmount}</strong> <br />
+            <strong>Principal Amount is : {p}</strong> <br />
+            <strong>Total Amount (Interest + Principal is : {totalIntrestAndAmount}</strong> <br />
+            <strong>Total Number of Days  : {numberOfDays}</strong><br/>
+            <strong>Total Number of Months with ratio : {numberOfMonthsWithDivision}</strong><br/>
+            <strong>Total Number of Months : {numberOfMonths}</strong>
+        </div>
+
+        <div class="slds-m-around_small">
+            <lightning-input type="date" variant="standard" label="From Date" onchange={handleFromDate}>
+            </lightning-input>
+
+            <lightning-input type="date" variant="standard" label="To Date" onchange={handleToDate}>
+            </lightning-input>
+
+            <lightning-input value={p} label="Principal Amount" onchange={handleClickPrice} >
+            </lightning-input>
+
+            <lightning-input value={t} label="Total Number Of Months" onchange={handleClickTerm}>
+            </lightning-input>
+
+            <lightning-input type="number" formatter="percent-fixed" step="1" value={r} label="Rate Of Interest"
+                onchange={handleClickROI}>
+            </lightning-input>
+            <br />
+            <lightning-button label="Calucate SI" variant="brand" onclick={calculateSi}></lightning-button> &nbsp;
+            <lightning-button label="Calucate Number Of Days" variant="brand" onclick={daysCalculation}></lightning-button>&nbsp;   
+            <lightning-button label="Calucate Number Of Months" variant="brand" onclick={numberOfMonthsCalc}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

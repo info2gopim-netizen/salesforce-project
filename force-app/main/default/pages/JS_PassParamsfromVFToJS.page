@@ -1,0 +1,11 @@
+<apex:page >
+    <apex:form >
+        <script>
+        function show(fname,lname)
+        {
+            alert("Your Name is :"+fname+"==>Your ID is ==>"+lname);
+        }
+        </script>
+        <apex:commandButton onclick="show('{!$User.FirstName}','{!$User.Username}')" value="Hello User" />
+    </apex:form>
+</apex:page>

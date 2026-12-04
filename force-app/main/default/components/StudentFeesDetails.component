@@ -1,0 +1,20 @@
+<apex:component controller="StudentFeesController" access="global">
+    <Style>
+        table{border:1px solid #000;}
+        td,th {border: 1px solid #000}
+    </style>
+    <apex:attribute name="stuId" assignTo="{!studentId}"  type="Id" description="Student Id" />
+    <h1>Your Fees Deails</h1>
+    <table >
+        <tr>
+            <th>DOB</th>
+            <th>FirstName</th>
+        </tr>
+        <apex:repeat value="{!feesDetails}" var="fee"     >
+            <tr>
+                <td><apex:outputField value="{!fee.DOB__c}" /></td>
+                <td>{!fee.Firstname__c}</td>
+            </tr>
+        </apex:repeat>
+    </table>
+</apex:component>

@@ -1,0 +1,20 @@
+<apex:page controller="SOQLInExample">
+    <apex:form >
+       <apex:pageBlock title="SOQL Using IN">
+          <apex:pageBlockButtons >
+             <apex:commandButton action="{! staticList }" value="StaticList" />
+               <apex:commandButton action="{! listVariable }" value="ListVariable" />
+               <apex:commandButton action="{! accsList }" value="AccountsList" />
+               <apex:commandButton action="{! subQueryList }" value="SubQueryList" />
+           </apex:pageBlockButtons>
+           <apex:pageBlockTable value="{! accs }" var="a" rendered="{! flag1 }">
+                   <apex:column value="{!a.Name}" />
+                  <apex:column value="{!a.Industry}" />
+           </apex:pageBlockTable>
+                <apex:pageBlockTable value="{! cons }" var="c" rendered="{! flag2 }">
+                   <apex:column value="{!c.LastName}" />
+                    <apex:column value="{!c.FirstName}" />
+           </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

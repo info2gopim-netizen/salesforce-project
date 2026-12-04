@@ -1,0 +1,30 @@
+<template>
+    
+    <lightning-card title="Display Input Value Demo" icon-name="custom:custom63">
+        Welcome to LWC basics.
+        <div style="color: blueviolet;">Reading value from JS: {displayData}</div>
+        <div class="div-class-style">Reading value from JS: {displayData}</div>
+        <lightning-input label="Please Enter Name" onchange={changeGreetingMessage}></lightning-input>
+    </lightning-card>
+    <lightning-card title="Conditional Rendering Demo">
+    <lightning-input type="checkbox" label="Display True or False Value" onchange={conditionalDisplayValue}>
+    </lightning-input>
+    <template if:true={conditionalDisplay}>
+        <div> I am from true</div>
+    </template>
+    <template if:false={conditionalDisplay}>
+        <div> I am from false</div>
+    </template>
+</lightning-card>
+<lightning-card title="ForLoop and Iterator Demo">
+    <h1>Below is the For Loop Demo</h1>
+    <template for:each={citiesList} for:item="city">
+        <p key={city}>{city}</p>
+    </template>
+   <h1>Below is the Iterator Demo</h1>
+    <template iterator:it={citiesList}>
+        <p key={it.value}>{it.value}</p>
+        <p key={it.first}>{it.first}</p>
+    </template>
+</lightning-card>
+</template>

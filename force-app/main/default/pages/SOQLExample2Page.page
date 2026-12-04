@@ -1,0 +1,21 @@
+<apex:page controller="SOQLExample2" showHeader="false" sidebar="false" >
+    <apex:form >
+        <apex:pageBlock title="Oppurtunities">
+            <apex:pageBlockButtons location="top">
+               <apex:commandButton action="{! after2013 }" value="ClosedAfter2013"/>
+                 <apex:commandButton action="{! lastYear }" value="PreviousYear"/>
+                <apex:commandButton action="{! thisYear }" value="CurrentYear"/>
+                <apex:commandButton action="{! thisWeek }" value="ThisWeek"/>
+                <apex:commandButton action="{! lastMonth }" value="LastMonth"/>
+                
+            </apex:pageBlockButtons>
+            <apex:pageBlockTable value="{! opps }" var="op">
+                <apex:column value="{! op.Name}" />
+                <apex:column value="{! op.stageName}"/>
+                <apex:column value="{! op.amount}"/>
+                <apex:column value="{! op.createdDate}"/>
+                <apex:column value="{! op.CloseDate}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

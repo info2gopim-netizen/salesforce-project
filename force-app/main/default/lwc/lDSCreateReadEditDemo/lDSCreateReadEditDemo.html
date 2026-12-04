@@ -1,0 +1,13 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Record Form with New Edit " icon-name="standard:account">
+       <lightning-record-form 
+                object-api-name={objectApiName}
+                record-id={recordId}
+                fields = {fields}
+                onsuccess={handleCreatedRecord}>
+       </lightning-record-form> <br/>
+       <lightning-button variant="brand" label="Create Account" title="Account Creation" 
+    onclick={createAccount}></lightning-button>
+    </lightning-card>
+    
+</template>

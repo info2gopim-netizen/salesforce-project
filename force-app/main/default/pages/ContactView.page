@@ -1,0 +1,9 @@
+<apex:page standardController="Contact">
+    <apex:form >
+        <apex:pageBlock title="Contact Details">
+            {!Contact.firstname}
+            {!Contact.LastName}
+            {!Contact.owner.Email}
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

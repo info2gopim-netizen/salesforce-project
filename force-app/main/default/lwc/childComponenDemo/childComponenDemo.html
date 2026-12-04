@@ -1,0 +1,8 @@
+<!-- c/child -->
+<template>
+    <lightning-card title="Child" icon-name="custom:custom43">
+        <b>Paernt Data {parentData}</b>
+        <lightning-input type="text" label="Send Data To Parent" onchange={sendDataToParent} value={dataToSendToParent}></lightning-input>
+        <lightning-button label="Send data back using the truck🛻" onclick={sendBackTheBall}></lightning-button>
+    </lightning-card>
+</template>

@@ -1,0 +1,23 @@
+<apex:page controller="OffsetInSoqlDemo" >
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockTable value="{!listStdnt}" var="std">
+                <apex:column value="{!std.Name__c}" headerValue="Student Name"/>
+                <apex:column value="{!std.Gender__c}" headerValue="Gender"/>
+                <apex:column value="{!std.DOB__c}" headerValue="Date Of Birth"/>
+                <apex:column value="{!std.Email__c}" headerValue="Email"/>
+            </apex:pageBlockTable>
+            
+            
+            With Offset as  3,account records
+            <apex:pageblocktable value="{!offsetList}" var="stdOffset">
+                <apex:column value="{!stdOffset.Name__c}" headerValue="Student Name"/>
+                <apex:column value="{!stdOffset.Gender__c}" headerValue="Gender"/>
+                <apex:column value="{!stdOffset.DOB__c}" headerValue="Date Of Birth"/>
+                <apex:column value="{!stdOffset.Email__c}" headerValue="Email"/>
+            </apex:pageblocktable>
+            
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

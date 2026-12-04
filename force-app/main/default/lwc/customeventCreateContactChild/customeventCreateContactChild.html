@@ -1,0 +1,8 @@
+<template>
+    <lightning-card title="Create Contact Form" icon-name="custom:custom43">
+        <lightning-input type="text" label="Enter the First Name" onchange={callFName}></lightning-input>
+        <lightning-input type="text" label="Enter the Last Name" onchange={callLName}></lightning-input>
+        <lightning-input type="phone" label="Enter the Phone Number" onchange={callPhone}></lightning-input>
+        <lightning-button variant="success" label="Create Contact" onclick={createcon}></lightning-button>
+    </lightning-card>
+</template>

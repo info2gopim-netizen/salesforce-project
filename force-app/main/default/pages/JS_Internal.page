@@ -1,0 +1,47 @@
+<apex:page sidebar="false" showHeader="false" id="pg">
+    <script type="text/javascript">
+    function calculateTax()
+    {
+        var sal = document.getElementById("pg:fm1:sl").value;
+        var tax = document.getElementById("pg:fm1:tx").value;
+        document.getElementById("pg:fm1:total").value = sal - (sal * tax /100);
+        alert("Hello calculateTax");
+    }
+    </script>
+    <apex:form id="fm1" >
+        <div align="center"><apex:image value="{! $Resource.AppleImage }" style="display: block;margin-left: auto;margin-right: auto;width: 10%;height:25"/></div>
+        <div align="center"><h1>Tax Calculator form.</h1></div>
+        <table border="1" align="center">
+            <tr>
+                <td><apex:outputText >Username</apex:outputText></td>
+                <td><apex:inputtext id="un"/></td>
+            </tr>
+            <tr>
+                <td><apex:outputText >Email-Id</apex:outputText></td>
+                <td><apex:inputtext id="eid"/></td>
+            </tr>
+            <tr>
+                <td><apex:outputText >Salary</apex:outputText></td>
+                <td><apex:inputtext id="sl"/></td>
+            </tr>
+            <tr>
+                <td><apex:outputText >Tax Percentage</apex:outputText></td>
+                <td><apex:inputtext id="tx"/></td>
+                <td><apex:CommandButton value="Calculate" onclick="calculateTax();" /></td>    
+            </tr>
+            <tr>
+                <td><apex:outputText >Total Tax</apex:outputText></td>
+                <td><apex:inputtext id="total"/></td>   
+            </tr>
+            <tr>
+                <td><apex:CommandButton value="Submit" /></td>    
+            </tr>
+        </table>
+    </apex:form>
+    <style>
+        table, td, th {
+        color: red;
+        background-color : lightblue;
+        }
+    </style>
+</apex:page>

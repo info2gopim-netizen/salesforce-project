@@ -1,0 +1,6 @@
+<apex:page standardController="Account" extensions="SaveMethodDemo">
+    <apex:form >
+        <apex:inputField value="{!account.name}" /><p/>
+        <apex:commandButton value="save" action="{!save}" />
+    </apex:form>
+</apex:page>

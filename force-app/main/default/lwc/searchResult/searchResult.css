@@ -1,0 +1,58 @@
+.c-container {
+    border: 1px solid #d8dde6;
+    margin: 10px 0 20px;
+    background-color: white;
+    border-radius: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+.c-topcontainer {
+    border: 1px solid #d8dde6;
+    /* margin: 10px 0 20px; */
+    background-color: white;
+    padding-top: 36px;
+}
+
+.page-section {
+    border-bottom: solid 1px #ccc;
+    padding: 1rem;
+}
+
+.page-header,
+.page-footer {
+    height: 90px;
+}
+
+.page-main {
+    background: #f8f8f8;
+}
+
+.page-left,
+.page-right {
+    background: #f0efef;
+}
+.dotClass{
+    border-top:.5pt dotted rgb(69, 67, 67);
+ }
+
+.no-result{
+    font-weight: 600;
+    color: #656560; border-radius: 3px;
+    padding-top: 3px;
+    padding-left: 32%;
+    padding-bottom: 23px;
+}
+
+.pagintn{
+    margin-bottom: 100px;
+    margin-top: 16px;
+    padding-right: 43%;
+}
+
+.add-netwrk-info{
+    background-color: #f5f3f3;
+    font-weight: 500;
+    color: #656560; border-radius: 3px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}

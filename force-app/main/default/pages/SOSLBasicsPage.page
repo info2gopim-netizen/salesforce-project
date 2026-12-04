@@ -1,0 +1,31 @@
+<apex:page controller="SOSLBasics" >
+    <apex:form >
+        <apex:pageBlock title="SOSL Basic Search">
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton action="{! basicSOSLSearch }" value="Basic SOSL Search"  />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Accounts">
+            <apex:pageBlockTable value="{! accs }" var="a">
+                <apex:column value="{! a.Name }" />
+                <apex:column value="{! a.Industry }" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Contacts">
+            <apex:pageBlockTable value="{! cons }" var="c">
+                <apex:column value="{! c.FirstName }" />
+                <apex:column value="{! c.LastName }" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Opportunities">
+            <apex:pageBlockTable value="{! ops }" var="o">
+                <apex:column value="{! o.Name }" />
+                <apex:column value="{! o.stageName }" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

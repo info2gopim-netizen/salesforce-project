@@ -1,0 +1,28 @@
+<template>  
+    <lightning-card title="Latest Ten Accounts">  
+        <lightning-button variant="brand" slot="actions" label="Delete Account" onclick={deleteRecord}>
+
+        </lightning-button>  
+        <lightning-button variant="brand" slot="actions" label="Update Account" onclick={updateRecord}>
+
+        </lightning-button>  
+        <strong>onrowselection count is 1 then it will come as radio option </strong>
+        <lightning-datatable  
+            data={accountList} 
+            columns={cols} 
+            key-field="Id" 
+            max-row-selection="1" 
+            onrowselection={handelSelection} >  
+        </lightning-datatable> 
+        <br/>
+        <strong>onrowselection count is 2</strong>
+        <lightning-datatable  
+            data={accountList} 
+            columns={cols} 
+            key-field="Id" 
+            max-row-selection="2" 
+            onrowselection={handelSelection} >  
+        </lightning-datatable> 
+
+    </lightning-card>  
+</template>

@@ -1,0 +1,33 @@
+<apex:page title="Remote Objects Create Operation Demo">
+    <apex:remoteObjects jsNamespace="RemoteObjectModel">
+        <apex:remoteObjectModel name="Contact" fields="Id,FirstName,LastName,Phone"/>
+    </apex:remoteObjects>
+    
+    <script>
+    var conDetails = { FirstName:"Gopi", LastName:"Marri", Phone:"9740345672"  };
+    var conts = new RemoteObjectModel.Contact();
+    //conts.set('FirstName', 'Benedict');
+    conts.create(conDetails,
+                 function(err)
+                 {
+                     if(err)
+                     {
+                         console.log(err.message);
+                         alert(err.message);
+                     }
+                     else
+                     {
+                         var contId = conts.get('Id');
+                         console.log(conts.log());
+                         console.log(contId);
+                     }
+                     document.getElementById("contactId").innerHTML = contId;
+                 });      
+    </script>
+    
+    <div class="mypage">
+        <h2>Contact Create With Remote Objects Demo</h2><br/>
+        <p>Contacthas been created succefully!! Please find the below ID </p>
+        <p id="contactId"/>
+    </div>    
+</apex:page>

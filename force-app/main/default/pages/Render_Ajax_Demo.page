@@ -1,0 +1,17 @@
+<apex:page controller="SOQL_SearchController">
+    <apex:form >
+         Country: <input type="text"/><br/><br/>
+        <apex:outputLabel >Search By Account Name: </apex:outputLabel>&nbsp;&nbsp;
+        <apex:inputText value="{!searchName}" /> &nbsp;&nbsp;
+        <apex:commandButton value="Search" action="{!doSearch}" />
+        <apex:pageMessages />
+        <apex:pageBlock title="Render Demo">
+            <apex:pageBlockTable value="{!accList}" var="acc" rendered="{!isDisplayed}"> 
+                <apex:column value="{!acc.Name}" />
+                <apex:column value="{!acc.Industry}" />
+                <apex:column value="{!acc.Type}" />
+                <apex:column value="{!acc.Phone}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

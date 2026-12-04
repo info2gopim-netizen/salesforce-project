@@ -1,0 +1,9 @@
+<apex:page >
+<apex:outputPanel id="box" layout="block">My Panel</apex:outputPanel>
+<apex:pageMessages ></apex:pageMessages>
+   <apex:form >
+     <apex:pageBlock title="Colors Section">
+     
+     </apex:pageBlock>
+   </apex:form>
+</apex:page>

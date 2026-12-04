@@ -1,0 +1,30 @@
+<template>
+    <div class="slds-p-around_large">
+        <lightning-card variant="Narrow" title="Wrapper Class Demo" icon-name="standard:opportunity">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered" border="1" cellpadding="5"
+                cellspacing="5">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col"> Opportunity Name </th>
+                        <th scope="col"> Account Name </th>
+                        <th scope="col"> Stage </th>
+                        <th scope="col"> Opportunity Description </th>
+                        <th scope="col"> Account Type </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template if:true={opportunityData} for:each={opportunityData.data} for:item="oppt"
+                        for:index="index">
+                        <tr class="slds-hint-parent" key={oppt.Id}>
+                            <th scope="row"> {oppt.Name} </th>
+                            <th scope="row"> {oppt.AccountName} </th>
+                            <th scope="row"> {oppt.StageName} </th>
+                            <th scope="row"> {oppt.CreatedDate} </th>
+                            <th scope="row"> {oppt.AccountType}</th>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </lightning-card>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+<template>
+    <lightning-card  title="Calling Apex With Parameters" variant="base">
+      <div style="slds-p-horizontal_small">
+        <lightning-combobox
+          name="rating"
+          label="Rating"
+          value={accRating}
+          placeholder="Select Rating"
+          options={options}
+          onchange={handleChange} 
+        ></lightning-combobox>
+        <template lwc:if={accDataByRating} for:each={accDataByRating} for:item="acc" for:index="index">
+           <li key={acc.Id}>
+                <strong>Name:</strong>{acc.Name}
+           </li>
+        </template>
+      </div>
+      
+    </lightning-card>
+</template>

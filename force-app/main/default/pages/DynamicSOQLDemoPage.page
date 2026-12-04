@@ -1,0 +1,15 @@
+<apex:page controller="DynamicSOQLDemo" showChat="false" >
+    <apex:form >
+        <apex:pageBlock >
+            <apex:inputText value="{!inputText}" required="true" title="Please Enter Search Text"/>
+            <apex:commandButton action="{!getStudentDetails}" value="Get Student Details" title="submit" />
+            <apex:pageBlockTable value="{!listStudent}" var="std">
+                <apex:column value="{!std.Name__c}" headerValue="Student Name"/>
+                <apex:column value="{!std.Gender__c}" headerValue="Gender"/>
+                <apex:column value="{!std.DOB__c}" headerValue="Date Of Birth"/>
+                <apex:column value="{!std.Email__c}" headerValue="Email"/>
+            </apex:pageBlockTable>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

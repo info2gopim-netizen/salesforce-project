@@ -1,0 +1,13 @@
+DeveloperName,Label,MasterLabel,QualifiedApiName,UserEmail__c,UserName__c,User_Range__c,User_Role__c
+X007,7,7,X007,sai.kiran@arcsona.com,Dayna Clark,JKLM,Account Specialist
+X012,12,12,X012,pullaiah.podapati@pwc.com,Bo Cassel,STUVWXYZ,Account Executive
+X004,4,4,X004,akshata.seetharamaraju@pwc.com,Christy Oxoby,ABCDEFGHI,Account Manager
+X003,3,3,X003,sai.kiran@arcsona.com,Dayna Clark,ABCDEFGHI,Account Specialist
+X011,11,11,X011,pullaiah.podapati@pwc.com,Bo Cassel,NOPQR,Account Executive
+X005,5,5,X005,gopi.marri@pwc.com,Brendan Kilcourse,NOPQR,Account Manager
+X009,9,9,X009,ambili.vinay@pwc.com,Rod Cortez,STUVWXYZ,Account Specialist
+X002,2,2,X002,gopi.marri@pwc.com,Brendan Kilcourse,JKLM,Account Manager
+X001,1,1,X001,pullaiah.podapati@pwc.com,Bo Cassel,ABCDEFGHI,Account Executive
+X010,10,10,X010,pullaiah.podapati@pwc.com,Bo Cassel,JKLM,Account Executive
+X006,6,6,X006,vishwas.bhalachandra.kulkarni@pwc.com,Jenna Good,STUVWXYZ,Account Manager
+X008,8,8,X008,ambili.vinay@pwc.com,Rod Cortez,NOPQR,Account Specialist

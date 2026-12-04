@@ -1,0 +1,22 @@
+<apex:page standardController="Account" recordSetVar="Items">
+        <apex:pageBlock title="DataList">
+            <apex:dataList value="{! Items }" var="a" type="disc">
+                {! a.Name }
+            </apex:dataList>
+        </apex:pageBlock>
+        <apex:pageBlock title="DataList Type">
+            <apex:dataList value="{! Items }" var="a" type="square">
+                {! a.Name }
+            </apex:dataList>
+        </apex:pageBlock>
+        <apex:pageBlock title="DataList Type">
+            <apex:dataList value="{! Items }" var="a" type="circle">
+                <ol>
+                    {! a.Name } == {! a.Industry}
+                   
+                </ol>
+                
+            </apex:dataList>
+        </apex:pageBlock>
+
+</apex:page>

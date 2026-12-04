@@ -1,0 +1,27 @@
+.alpha-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.alpha-btn {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 2rem;
+    text-align: center;
+}
+
+.alpha-btn:hover {
+    background: #f3f2f2;
+}
+
+.alpha-btn_selected {
+    background: #0176d3;
+    color: white;
+    border-color: #0176d3;
+}

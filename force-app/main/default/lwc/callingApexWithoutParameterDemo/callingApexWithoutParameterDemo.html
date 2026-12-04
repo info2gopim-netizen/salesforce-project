@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="LDS With Apex Controller">
+     <div class="slds-p-horizontal_small">
+      <template lwc:if={accData} for:each={accData} for:item="acc" for:index="index">
+         <div key={acc.Id}>
+            <p><strong>Name:-</strong>{acc.Name}</p>  
+         </div>
+      </template>
+    </div>
+    </lightning-card>
+</template>

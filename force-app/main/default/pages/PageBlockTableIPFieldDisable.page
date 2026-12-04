@@ -1,0 +1,18 @@
+<apex:page standardController="Account">
+    <apex:form id="editForm">
+        <apex:pageBlock >
+            <apex:pageBlockTable value="{!Account}" var="acc">
+                <apex:column headerValue="Account Name">
+                    <apex:inputField value="{!acc.Name}" />
+                </apex:column>
+                <apex:column headerValue="Product">
+                    <apex:inputField value="{!acc.Industry}" />
+                </apex:column>
+                <apex:column headerValue="No of Employees">
+                    <apex:inputField value="{!acc.NumberOfEmployees}" html-disabled="true"/>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        <apex:commandbutton value="save me" action="{!save}" rerender=""/>
+    </apex:form>
+</apex:page>

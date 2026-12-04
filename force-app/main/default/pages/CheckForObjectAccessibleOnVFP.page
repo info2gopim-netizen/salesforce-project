@@ -1,0 +1,20 @@
+<apex:page standardController="Contact" >
+    <apex:form >
+        <apex:pageBlock rendered="{!$ObjectType.Contact.accessible}">
+           <p>This text will display if you can see the Contact object.</p>
+            <br/>
+            
+          <b>  If a user has insufficient privileges to view an object, any Visualforce page that uses a controller to render that object will be inaccessible. To avoid this type error, we should ensure that our  Visualforce components will only render if a user has access to the object associated with the controller.
+            You can check for the accessibility of an object this way:    <br/>
+            {!$ObjectType.Apex_Custom_Log__c.accessible}    <br/>
+            In the same way you can check either the current user has the permission to create,update,delete etc. any object with the following methods :    <br/>
+            {!$ObjectType.Contact.createable}    <br/>
+            {!$ObjectType.Contact.updateable}    <br/>
+            {!$ObjectType.Contact.deletable}     <br/></b>
+            
+        </apex:pageBlock>
+        <apex:pageBlock rendered="{! NOT($ObjectType.Contact.accessible) }">
+             <p>Sorry, but you cannot see the data because you do not have access to the Contact object.</p>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

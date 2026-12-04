@@ -1,0 +1,28 @@
+<apex:page >
+    <apex:form >
+           <script>
+        function show()
+        {
+            var u = document.getElementById('{!$Component.pb.un}').value;
+            var p = document.getElementById('{!$Component.pb.pwd}').value;
+            alert("Hello==>"+ u + p);
+            
+            if(u=='' || p=='')
+            {
+                alert("Please check username and password!");
+            }
+            else
+            {
+                alert("Login successful!");
+            }
+        }
+        </script>
+        <apex:pageBlock id="pb">
+            <apex:outputLabel >Username</apex:outputLabel>&nbsp;&nbsp;&nbsp;
+            <apex:inputText id="un" /><br/><br/>
+            <apex:outputLabel >Password</apex:outputLabel>&nbsp;&nbsp;&nbsp;
+            <apex:inputSecret id="pwd" /><br/>
+            <apex:commandButton value="Login" onclick="show()"/>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Volumne" icon-name="utility:volume_high">
+        <b>{volume}</b>
+        <lightning-layout>
+            <lightning-layout-item>
+                <lightning-button label="Increase" icon-name="utility:right"
+                    onclick={increaseHandler}></lightning-button>
+            </lightning-layout-item>
+            <lightning-layout-item>
+                <lightning-button label="Decrease" icon-name="utility:left"
+                    onclick={decreaseHandler}></lightning-button>
+            </lightning-layout-item>
+
+        </lightning-layout>
+    </lightning-card>
+    
+</template>

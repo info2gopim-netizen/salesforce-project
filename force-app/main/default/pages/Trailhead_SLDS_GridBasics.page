@@ -1,0 +1,24 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+    <html>
+        <head>      
+            <title>Salesforce Lightning Design System Trailhead Module</title>
+            <apex:slds />
+        </head>
+        <body>
+            <div class="slds-scope">
+                
+                 <p class="slds-text-heading--label slds-m-bottom--small">
+                    Salesforce Lightning Design System Trailhead Module GRID BASICS
+                </p>
+                
+                <div class="slds-grid">
+                    <div class="slds-col">Column 1</div>
+                    <div class="slds-col">Column 2</div>
+                    <div class="slds-col">Column 3</div>
+                </div>
+                
+            </div>
+        </body>
+    </html>
+    
+</apex:page>

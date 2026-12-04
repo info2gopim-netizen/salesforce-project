@@ -1,0 +1,17 @@
+<apex:page standardController="account"  recordSetVar="accs">
+    <apex:form >
+        <apex:pageBlock id="acc_list" title="Account Details">
+            
+            <apex:selectList value="{! filterID }" size="1">
+                <apex:selectOptions value="{! listViewOptions }" ></apex:selectOptions>
+                <apex:actionSupport event="onchange" reRender="acc_list" />
+            </apex:selectList>
+            
+            <apex:pageBlockTable value="{!accs}" var="a">
+                <apex:column value="{!a.Name}"/>
+                <apex:column value="{!a.Industry}" />
+                <apex:column value="{!a.phone}" />     
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

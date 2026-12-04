@@ -1,0 +1,8 @@
+<template>
+    <div class="slds-m-around_small">
+        <!-- Edit Record-->
+        <lightning-record-form object-api-name={objectApiName} layout-type="Full" mode="Edit" columns="2"
+            density="comfy" onsubmit={handleSubmit} onerror={handleError} onsuccess={handleSuccess}>
+        </lightning-record-form>
+    </div>
+</template>

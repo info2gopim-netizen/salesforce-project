@@ -1,0 +1,19 @@
+<apex:page >
+    <apex:form >
+        <apex:pageBlock title="PageBlock Title" helpTitle="Need help?" helpUrl="/apex/VF8_PickList">
+            <apex:outputLabel value="Enter Name "/>
+            <apex:inputText id="one"/>
+        </apex:pageBlock>
+        <apex:pageBlock title="Button Test">
+            <apex:commandButton action="{! Save}" value="Save" />
+        </apex:pageBlock>
+        <apex:pageBlock title="Pageblock Button Test">
+            <apex:outputLabel value="Enter Name "/>
+            <apex:inputText id="one"/>
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{! Save }" value="Save" />
+                <apex:commandButton action="{! Cancel }" value="Cancel" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

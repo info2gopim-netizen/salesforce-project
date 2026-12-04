@@ -1,0 +1,15 @@
+<apex:page standardController="Contact" showHeader="false" sidebar="false">
+ <apex:form >
+    <apex:pageBlock title="Edit Contact">
+      <apex:pageBlockSection columns="1" collapsible="true">
+       <apex:inputfield value="{!Contact.FirstName}"/>
+       <apex:inputfield value="{!Contact.LastName}"/>
+       <apex:inputField value="{!Contact.Email}"/>
+       <apex:inputField value="{!Contact.BirthDate}"/>
+      </apex:pageBlockSection>
+      <apex:pageBlockButtons >
+        <apex:commandButton value="Save" action="{!save}"/>
+      </apex:pageBlockButtons>
+    </apex:pageBlock>
+ </apex:form> 
+</apex:page>

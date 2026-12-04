@@ -1,0 +1,5 @@
+<apex:page controller="SendEmailExample" >
+    <apex:form >
+      <apex:commandButton action="{! sendEmail }" value="Send Email" />
+    </apex:form>
+</apex:page>

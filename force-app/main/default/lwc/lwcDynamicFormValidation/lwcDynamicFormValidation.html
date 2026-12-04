@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Create a dynamically form validation in Lightning web component - LWC"
+        icon-name="custom:custom15" size="small">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-input type="text" label="First Name"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-input type="text" label="Last Name"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-Input type="text" label="Email"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-Input type="phone" label="Phone"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-input type="text" label="State"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-input type="text" label="City"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-input type="number" label="Pincode"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_6-of-12 slds-p-horizontal--medium slds-m-bottom--medium">
+                <lightning-input type="text" label="Address"></lightning-input>
+            </div>
+
+
+            <div class="slds-col slds-size_12-of-12 slds-text-align_center slds-m-top--small">
+                <lightning-button label="Validate Form Action" variant="brand" onclick={validateAction}
+                    title="Validation Action"></lightning-button>
+            </div>
+        </div>
+
+        <br /><br />
+    </lightning-card>
+</template>

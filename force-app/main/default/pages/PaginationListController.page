@@ -1,0 +1,18 @@
+<apex:page standardController="Account" recordSetVar="accs">
+    <apex:pageBlock title="Viewing Accounts">
+        <apex:form id="theForm">
+            
+            <apex:pageBlockSection >
+                <apex:dataList value="{!accs}" var="a" type="1" rows="5">
+                    {!a.Name}
+                </apex:dataList>
+            </apex:pageBlockSection>
+            
+            <apex:panelGrid columns="2">
+                <apex:commandLink action="{!previous}">Previous</apex:commandLink>
+                <apex:commandLink action="{!next}">Next</apex:commandLink>
+            </apex:panelGrid>
+        </apex:form>
+    </apex:pageBlock> 
+    
+</apex:page>

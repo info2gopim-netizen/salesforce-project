@@ -1,0 +1,10 @@
+<template>
+<lightning-card>
+    <h1 style="color: rebeccapurple;">This is the Child Component</h1>
+    <div>
+        <lightning-input type="text" label="Enter your message" onchange={handleChange} value={message}></lightning-input>
+        <lightning-button label="Click ME!" onclick={handleClick}></lightning-button>
+        <p>{message}</p>
+    </div>
+</lightning-card>
+</template>

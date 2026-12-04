@@ -1,0 +1,27 @@
+<apex:page controller="SchemaDisplayListOfCustomObjects" >
+    <apex:form >
+        <apex:pageBlock title="Custom Objects Select List">
+            <apex:pageBlockSection >
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel >List of Custom Object Names:</apex:outputLabel>
+                    <apex:selectList value="{!nameObj}" size="1">
+                        <apex:selectOptions value="{!myOptions}"/>
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>
+                <br/>
+
+                <apex:pageBlockSectionItem id="one" >
+                    <apex:outputLabel >Display {!nameObj} - Fields</apex:outputLabel>
+                    <apex:selectList size="1" style="width:150px;">
+                        <apex:selectOptions value="{!options}"/>
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>  
+                <br/>
+                
+                <apex:commandButton action="{!show}" value="Show Custom Fields"/>
+                
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

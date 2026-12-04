@@ -1,0 +1,28 @@
+<apex:page >
+    <apex:form >
+        <hr/>
+        <br/>
+        <apex:selectList size="1" >
+            <apex:selectOption itemLabel="--Select--" itemValue="--Select--"/>
+            <apex:selectOption itemValue="jan" itemLabel="Jan"/>
+            <apex:selectOption itemValue="feb" itemLabel="Feb"/>
+            <apex:selectOption itemValue="mar" itemLabel="Mar" itemDisabled="true" />
+            <apex:selectOption itemValue="april" itemLabel="Apr" itemEscaped="true"/>
+        </apex:selectList>
+        <br/>
+        <apex:selectCheckboxes borderVisible="true" legendText="My Choice month" >
+            <apex:selectOption itemValue="jan" itemLabel="Jan"/>
+            <apex:selectOption itemValue="feb" itemLabel="Feb"/>
+            <apex:selectOption itemValue="mar" itemLabel="Mar" itemDisabled="true" />
+            <apex:selectOption itemValue="april" itemLabel="Apr" itemEscaped="true"/>
+        </apex:selectCheckboxes>
+        <br/>
+        <apex:selectRadio borderVisible="true" legendText="Select your opinion">
+            <apex:selectOption itemValue="jan" itemLabel="Jan"/>
+            <apex:selectOption itemValue="feb" itemLabel="Feb"/>
+            <apex:selectOption itemValue="mar" itemLabel="Mar" itemDisabled="true" />
+            <apex:selectOption itemValue="april" itemLabel="Apr" itemEscaped="true"/>
+        </apex:selectRadio>
+
+    </apex:form>
+</apex:page>

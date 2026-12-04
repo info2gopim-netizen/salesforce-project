@@ -1,0 +1,188 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_medium">
+            <h3 class="slds-text-heading_small">
+                <lightning-icon icon-name="custom:custom94" size="small"></lightning-icon> <strong
+                    style="color:#270086; font-size:13px; margin-right:5px;"> Create Formatted Email, Formatted Number,
+                    Formatted Phone, Formatted date-time, Formatted Time, Formatted Text, Formatted Address and
+                    Formatted Url in Lightning Web Component (LWC) </strong>
+            </h3>
+            <br /><br />
+            <table class="slds-table slds-table_cell-buffer slds-table_col-bordered slds-table_bordered"
+                style="border:1px #ddd solid;">
+                <tbody>
+                    <tr>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Email</strong> </h2>
+                            <p>
+                                <lightning-formatted-email value="email@example.com"></lightning-formatted-email>
+                            </p>
+                            <p>
+                                <lightning-formatted-email value="email@example.com" hide-icon>
+                                </lightning-formatted-email>
+                            </p>
+                            <p>
+                                <lightning-formatted-email value="email@example.com" label="Email Us!">
+                                </lightning-formatted-email>
+                            </p>
+                        </td>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Number</strong> </h2>
+                            <p>
+                                <lightning-formatted-number value="1234.5678"></lightning-formatted-number>
+                            </p>
+                            <p>
+                                <lightning-formatted-number value="1234.5678" maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                            </p>
+                            <p>
+                                <lightning-formatted-number value="12.34" format-style="decimal"
+                                    minimum-integer-digits="5"></lightning-formatted-number>
+                            </p>
+                            <p>
+                                <lightning-formatted-number value="12.34" format-style="decimal"
+                                    minimum-fraction-digits="5"></lightning-formatted-number>
+                            </p>
+                            <p>
+                                <lightning-formatted-number value="12.34" format-style="decimal"
+                                    minimum-significant-digits="5"></lightning-formatted-number>
+                            </p>
+                            <p>
+                                <lightning-formatted-number value="123456789.123456789" minimum-fraction-digits="9">
+                                </lightning-formatted-number>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Phone</strong> </h2>
+                            <p>
+                                <lightning-formatted-phone value="+18005551212"></lightning-formatted-phone>
+                            </p>
+                            <p>
+                                <lightning-formatted-phone value="8005551212"></lightning-formatted-phone>
+                            </p>
+                            <p>
+                                <lightning-formatted-phone value="18005551212"></lightning-formatted-phone>
+                            </p>
+                            <p>
+                                <lightning-formatted-phone value="1333333334"></lightning-formatted-phone>
+                            </p>
+                            <p>
+                                <lightning-formatted-phone value="18005551212" disabled></lightning-formatted-phone>
+                            </p>
+                        </td>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted date-time</strong></h2>
+                            <p>
+                                <lightning-formatted-date-time value="1547250828000"></lightning-formatted-date-time>
+                            </p>
+                            <p>
+                                <lightning-formatted-date-time value="1547250828000" year="2-digit" month="short"
+                                    day="2-digit" weekday="narrow"></lightning-formatted-date-time>
+                            </p>
+                            <p>
+                                <lightning-formatted-date-time value="1547250828000" year="2-digit" month="short"
+                                    day="2-digit" weekday="long"></lightning-formatted-date-time>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Time</strong></h2>
+                            <p>Simple Time value: <lightning-formatted-time value="22:12:30.999">
+                                </lightning-formatted-time>
+                            </p>
+                            <p>Time value with Z suffix: <lightning-formatted-time value="22:12:30.999Z">
+                                </lightning-formatted-time>
+                            </p>
+                        </td>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Text</strong></h2>
+                            <p>
+                                <lightning-formatted-text value="Email salesforce.com and info.salesforce.com">
+                                </lightning-formatted-text>
+                            </p>
+                            <p>
+                                <lightning-formatted-text value="Email info@salesforce.com"></lightning-formatted-text>
+                            </p>
+                            <p>
+                                <lightning-formatted-text value="Email salesforce.com and info.salesforce.com" linkify>
+                                </lightning-formatted-text>
+                            </p>
+                            <p>
+                                <lightning-formatted-text value="Email info@salesforce.com" linkify>
+                                </lightning-formatted-text>
+                            </p>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Address</strong></h2>
+                            <lightning-formatted-address street="121 Spear St." city="San Francisco" country="US"
+                                province="CA" postal-code="94105"></lightning-formatted-address>
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Address in Plain Text</strong>
+                            </h2>
+                            <lightning-formatted-address street="121 Spear St." city="San Francisco" country="US"
+                                province="CA" postal-code="94105" disabled></lightning-formatted-address>
+                        </td>
+                        <td style="vertical-align: top;">
+                            <h2 class="header" style="color: #ff8000;"><strong>Formatted Url</strong></h2>
+                            <h4 class="slds-text-heading_x-small">
+                                Absolute URLs are created if the value doesn't begin with /
+                            </h4>
+                            <div class="slds-p-around_medium">
+                                <p>
+                                    <lightning-formatted-url value="my/path" tooltip="Omit leading slash"
+                                        target="_blank"></lightning-formatted-url>
+                                </p>
+                                <p>
+                                    <lightning-formatted-url value="www.salesforce.com" tooltip="Use full domain name"
+                                        target="_blank"></lightning-formatted-url>
+                                </p>
+                                <p>
+                                    <lightning-formatted-url value="https://salesforce.com"
+                                        tooltip="Use https://domain-name" label="Visit salesforce.com" target="_blank">
+                                    </lightning-formatted-url>
+                                </p>
+                            </div>
+
+                            <h4 class="slds-text-heading_x-small">
+                                Relative URLs are created if the value begins with /
+                            </h4>
+                            <div class="slds-p-around_medium">
+                                <p>
+                                    <lightning-formatted-url value="/my/path" tooltip="Include leading slash"
+                                        target="_blank"></lightning-formatted-url>
+                                </p>
+                                <p>
+                                    <lightning-formatted-url value="/my/path" label="Visit /my/path on this website"
+                                        target="_blank"></lightning-formatted-url>
+                                </p>
+                            </div>
+
+                            <h4 class="slds-text-heading_x-small">
+                                Only http, https, and ftp protocols are supported.
+                            </h4>
+                            <div class="slds-p-around_medium">
+                                <p>
+                                    <lightning-formatted-url value="https://www.salesforce.com" target="_blank">
+                                    </lightning-formatted-url>
+                                </p>
+                                <p>
+                                    <lightning-formatted-url
+                                        value="ftp://public.ftp-servers.example.com/path/to/myfile.txt" target="_blank">
+                                    </lightning-formatted-url>
+                                </p>
+                            </div>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </lightning-card>
+
+</template>

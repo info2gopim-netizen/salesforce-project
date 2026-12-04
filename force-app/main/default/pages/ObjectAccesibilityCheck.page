@@ -1,0 +1,9 @@
+<apex:page standardController="Lead" >
+    <apex:form >
+        <apex:pageBlock rendered="{!$ObjectType.Lead.accessible}">
+             <p>
+                 This text will display if you can see the Lead Object
+            </p>            
+        </apex:pageBlock> 
+    </apex:form>
+</apex:page>

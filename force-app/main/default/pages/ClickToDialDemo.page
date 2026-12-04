@@ -1,0 +1,6 @@
+<apex:page standardController="Account" showHeader="true">
+                <support:clickToDial number="964-555-1234"
+                    entityId="001XB000000HFUM"
+                    params="myparam1,myparam2"
+                />
+            </apex:page>

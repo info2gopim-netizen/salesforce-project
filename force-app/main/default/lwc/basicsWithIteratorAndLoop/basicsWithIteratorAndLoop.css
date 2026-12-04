@@ -1,0 +1,10 @@
+div{
+   text-decoration: deepskyblue;
+}
+.div-class-style{
+    color: brown;
+}
+:host {
+    display: block;
+    background: fuchsia;
+}

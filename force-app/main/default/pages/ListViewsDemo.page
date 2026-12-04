@@ -1,0 +1,15 @@
+<apex:page sidebar="false" tabStyle="Account">
+    
+    <apex:pageBlock title="Account Details">
+        
+        <apex:listViews type="Account" />
+        
+    </apex:pageBlock>
+    <apex:pageBlock title="Student Details">
+        
+        <apex:listViews type="Student__c" />
+        
+    </apex:pageBlock>
+    
+    
+</apex:page>

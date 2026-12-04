@@ -1,0 +1,21 @@
+<apex:page showHeader="false" standardController="Opportunity" extensions="OpportunityExtensionController"> 
+    <apex:pageBlock title="Seminar" >
+          <!-- Static Resource for individual imag -->
+            <image src="{!URLFOR($Resource.TelesalesCallFlowIcons, 'TelesalesCallFlow/SpeakerIcon.png')}"  width="30" height="35"/>
+        <apex:panelGrid columns="2" width="">        
+            <apex:image id="theImage" url="{!$Resource.Agent_Note_Icon}" width="30" height="35"/>
+            <b style="font-size: medium;">Agent Note:</b><br/>
+            <span style="font-size: small;">
+                After completing the reservation, enter the Seminar ID in the field below.            
+            </span>
+        </apex:panelGrid>
+        <apex:form >
+            Seminar ID &nbsp;&nbsp;<apex:inputText value="{!Opportunity.Name}" id="theTextInput" label="Seminar ID"/>
+            <apex:commandButton action="{! save }" value="Save" />
+        </apex:form>
+        <br/>
+    </apex:pageBlock>
+    <apex:pageBlock >        
+        <apex:iframe src="https://mdcrsalesseminar.aetna.com" scrolling="true" id="theIframe"/>
+    </apex:pageBlock>
+</apex:page>

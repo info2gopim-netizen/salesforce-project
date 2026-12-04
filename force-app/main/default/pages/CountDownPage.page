@@ -1,0 +1,27 @@
+<apex:page >    
+    <h1>Timer : <span id="counter">10</span> seconds...</h1>
+    
+    <script>
+    document.onload = init() 
+    $elem = document.getElementById("counter");
+    var timer = $elem.innerHTML;
+    function init() {
+        var interval = setInterval(function() {
+            timer = timer-1;
+            $elem.innerHTML = timer;
+            if(timer == 0) {  
+                alert('STOP!!! Time is completed !!!');
+                clearInterval(interval);
+            }
+        },1000);
+    }
+    </script>
+    
+    <style>
+        h1 {
+        font-size: 40px;
+        text-align: center;
+        background-color: orange;
+        }
+    </style>
+</apex:page>

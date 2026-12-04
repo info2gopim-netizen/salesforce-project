@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Publisher Component" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <p>MessageChannel: SampleMessageChannel</p>
+            <lightning-input 
+              type="text"
+              label="Enter Message To Publish"
+              onchange= {handleChange}
+              value={enteredText}
+            ></lightning-input>
+            <br>
+            <lightning-button label="Publish" variant="brand" onclick={handleClick}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

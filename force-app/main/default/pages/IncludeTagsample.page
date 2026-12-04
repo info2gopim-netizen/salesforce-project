@@ -1,0 +1,11 @@
+<apex:page >
+<apex:form >
+<apex:outputLabel >Select Industry:</apex:outputLabel>&nbsp;&nbsp;
+<apex:selectList size="1" >
+<apex:selectOption itemLabel="Banking" itemValue="Banking" ></apex:selectOption>
+ <apex:selectOption itemLabel="Industry" itemValue="Industry" ></apex:selectOption>
+  <apex:selectOption itemLabel="Farming" itemValue="Farming" ></apex:selectOption>
+</apex:selectList><br/><br/>
+<apex:include pageName="VF15_DataList"/>
+</apex:form>
+</apex:page>

@@ -1,0 +1,30 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Getter and Setter Properyt" icon-name="standard:account">
+        <div class="slds-p-horizontal_medium">
+            {itemName} <br/>
+            <lightning-button variant="brand" label="Click Me" title="Getter Setter Demo" onclick={handleClick}></lightning-button>
+        </div>
+    
+        <div slot="footer">Card Footer</div>
+    </lightning-card><br/> <br/>
+<lightning-card title="Getter Property Demo" icon-name="custom:custom54">
+    <div class="slds-m-around_small">
+        <lightning-input 
+            value={message1} 
+            label="Private Property"
+            placeholder="Non-Reactive Property"
+            onchange={handleChange}
+        ></lightning-input>
+        <div class="slds-m-around_small">
+            message is : {message1}
+        </div>
+    </div>
+    <div>
+        getter name is : {name}
+    </div>
+    <div>
+        getter changed message is : {changedMessage}
+    </div>
+</lightning-card> 
+
+</template>

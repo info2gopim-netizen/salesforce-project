@@ -1,0 +1,55 @@
+<apex:page >
+  
+  
+    <del>This text is normal.</del>
+    <br/>
+    <strong>This text is normal.</strong>
+    <br/>
+    <em style="border: 2px solid Tomato;">This text is normal.</em>
+    <br/>
+    <ins>This text is normal.</ins>
+    <br/>
+    <mark>Marked</mark>
+    WWF's goal is to: <q>Build a future where people live in harmony with nature.</q>
+    <br/>
+    <abbr title="World Health Organization">WHO</abbr>
+    <br/>
+    <bdo dir="rtl">This line will be written from right to left</bdo>
+    <br/>
+    <table style="width:30%">
+        <tr>
+            <th>Company</th>
+            <th>Contact</th>
+            <th>Country</th>
+        </tr>
+        <tr>
+            <td>Alfreds Futterkiste</td>
+            <td>Maria Anders</td>
+            <td>Germany</td>
+        </tr>
+    </table>
+    <h5>An Unordered HTML List</h5>
+    <ul>
+        <li>Coffee</li>
+        <li>Tea</li>
+        <li>Milk</li>
+    </ul>
+    <h5>An Ordered HTML List</h5>
+    <ol type="A">
+        <li>Coffee</li>
+        <li>Tea</li>
+        <li>Milk</li>
+    </ol>
+    
+    <h1>My First JavaScript</h1><br/>
+    
+    <button type="button" onclick="document.getElementById('demo').innerHTML = Date()">
+        Click me to display Date and Time.</button>
+    
+    <p id="demo"></p>
+      Please click: <a href="http://www.google.com">google</a>
+    <br/>
+    <hr/>
+    <img src="w3schools.jpg" alt="W3Schools.com" width="120" height="120" />
+    <hr/>
+</apex:page>

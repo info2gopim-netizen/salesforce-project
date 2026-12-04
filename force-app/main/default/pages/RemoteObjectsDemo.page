@@ -1,0 +1,38 @@
+<apex:page title="Latest Accounts">
+    
+    <apex:remoteObjects >
+        <apex:remoteObjectModel name="Account" fields="Id,Name,Industry"/>
+    </apex:remoteObjects>
+    
+    <div class="mypage">
+        <h2>Latest Accounts</h2>
+        <ul id="accountList"/>
+    </div>    
+    
+    <script>
+    var ulaccs = document.getElementById("accountList");
+    var accts = new SObjectModel.Account();
+    accts.retrieve(
+        {limit: 10}, 
+        function(error, records)
+        {
+            if (error) 
+            {
+                alert(error.message);
+            } 
+            else 
+            {
+                var html = "";
+                records.forEach(
+                    function(record) 
+                    {
+                        html = html + "<li><a data-id=" + record.get("Id") + ">" + 
+                            record.get("Name") + "</a></li>";
+                    });
+                ulaccs.innerHTML = html;
+            }
+        }
+    );
+    </script>
+    
+</apex:page>

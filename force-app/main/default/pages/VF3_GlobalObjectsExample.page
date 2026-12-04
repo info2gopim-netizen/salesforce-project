@@ -1,0 +1,16 @@
+<apex:page >
+    <h2>FirstName of logged in User: </h2>{! $User.FirstName}<br/>
+    <h2>LastName of logged in User: </h2>{! $User.LastName}<br/>
+    <h2>Organization of logged in User: </h2>{! $Organization.Name}<br/>
+    Profile ID ==> {!$Profile.Id}<br/>
+    <h2>Profile of logged in User: </h2>{! $Profile.Name}<br/>
+    Account Name ==>{!$ObjectType.Account.Fields.Name.Label}<br/>
+    Orgnisation Country ==>{!$Organization.Country}<br/>
+    {!$UserRole.LastModifiedById}<br/>
+    {!NOW() - $System.OriginDateTime}<br/>
+  Session ID ==>  {!$Api.Session_ID}<br/>
+    {!$Network.Name}<br/>
+    {!$Network.NetworkUrlForUserEmails}<br/>
+    Infor message Sample : <apex:pageMessage severity="info" strength="1"  summary="{!$Label.site.temp_password_sent}" />
+    
+</apex:page>

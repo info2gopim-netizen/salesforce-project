@@ -1,0 +1,31 @@
+<template>
+    <div class="slds-m-around_x-large">
+        <lightning-card variant="Narrow" title="JSON DataTable" icon-name="standard:account">
+            <lightning-datatable key-field="id" data={ProductsData} show-row-number-column hide-checkbox-column="true"
+                row-number-offset={rowOffset} columns={columnsList}>
+            </lightning-datatable>
+        </lightning-card>
+    </div>
+
+    <lightning-card variant="Narrow" title="Member Results" icon-name="standard:search">
+        <div class="slds-border_bottom" if:true={ProductsData}>
+            <template for:each={ProductsData} for:item="primarymembers">
+                <lightning-layout vertical-align="center" key={primarymembers.PrimaryFirstName}>
+                    <div class="slds-p-around_medium">
+                        <div>First Name:{primarymembers.PrimaryFirstName} &nbsp; Last Name:
+                            {primarymembers.PrimaryLastName} &nbsp;</div>
+                        <template for:each={primarymembers.ProductDetails} for:item="childrecords">
+                            <lightning-layout vertical-align="center" key={childrecords.DependentFirstName}>
+                                <div class="slds-p-around_medium">
+                                    <div>First Name:{childrecords.DependentFirstName} &nbsp; Last Name:
+                                        {childrecords.DependentLastName} &nbsp;</div>
+                                </div>
+                            </lightning-layout>
+                        </template>
+                    </div>
+                </lightning-layout>
+            </template>
+        </div>
+    </lightning-card>
+
+</template>

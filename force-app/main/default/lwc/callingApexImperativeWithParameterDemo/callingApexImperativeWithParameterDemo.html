@@ -1,0 +1,19 @@
+<template>
+  <lightning-card title="Imperative Apex Demo" variant="base">
+    <div>
+      <lightning-combobox name="rating" label="Rating" value={accRating} placeholder="Select Rating" options={options}
+        onchange={handleRatingChange}></lightning-combobox> <br/>
+      <lightning-button variant="Brand" label="Get Account Details" title="Account Details"
+        onclick={buttonHandler}></lightning-button>
+        
+    </div><br/>
+    <div style="slds-p-horizontal_small">
+      <template lwc:if={accDataByRating} for:each={accDataByRating} for:item="acc" for:index="index">
+        <li key={acc.Id}>
+          <strong>Name:</strong>{acc.Name}
+        </li>
+      </template>
+    </div>
+
+  </lightning-card>
+</template>

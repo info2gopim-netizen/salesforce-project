@@ -1,0 +1,33 @@
+<apex:page standardController="Account" recordSetVar="items">
+    <apex:sectionHeader help="help for this page?" subtitle="Home" title="Accounts" printUrl="/apex/VF11_AccountNEWPage"/>
+    <apex:form >
+        <apex:outputLabel >View:</apex:outputLabel>&nbsp;&nbsp;&nbsp;
+        <apex:selectList value="{!filterId}" size="1">
+            <apex:selectOptions value="{!listViewOptions}"></apex:selectOptions>
+            <apex:actionSupport event="onchange" reRender="pb" />
+        </apex:selectList>
+        <apex:pageBlock title="Recent Accounts" id="pb">
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="New" action="{!create}" />
+                <span style="float:right">
+                    <apex:selectList size="1">
+                        <apex:selectOption itemValue="Recently Created" itemDescription="Recently Created" />
+                        <apex:selectOption itemValue="Recently Viewed" itemDescription="Recently Viewed" />
+                        <apex:selectOption itemValue="Recently Modified" itemDescription="Recently Modified" />
+                    </apex:selectList>
+                </span>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockTable value="{!items}" var="a" rows="6">
+                <apex:column value="{!a.Name}"/>
+                <apex:column value="{!a.BillingCity}"/>
+                <apex:column value="{!a.phone}"/>
+                <apex:column title="Contact Name">
+                    <apex:pageBlockTable value="{!a.contacts}" var="c">
+                        <apex:column value="{!c.FirstName}"/>
+                    </apex:pageBlockTable>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

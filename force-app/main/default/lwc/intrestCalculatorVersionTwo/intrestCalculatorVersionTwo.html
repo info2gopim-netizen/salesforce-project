@@ -1,0 +1,110 @@
+<template>
+    <lightning-card title="Interest Calculator" icon-name="utility:calculator">
+        <!-- KPI header -->
+        <div class="slds-p-around_medium slds-grid slds-wrap slds-var-m-bottom_small summary">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-right_small">
+                <div class="kpi">
+                    <div class="kpi__label">Monthly Interest</div>
+                    <lightning-formatted-number
+                        class="kpi__value"
+                        value={monthlyInterestAmount}
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2"
+                        format-style="currency"
+                        currency-code="USD">
+                    </lightning-formatted-number>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_small">
+                <div class="kpi">
+                    <div class="kpi__label">Total Interest</div>
+                    <lightning-formatted-number
+                        class="kpi__value"
+                        value={interestAmount}
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2"
+                        format-style="currency"
+                        currency-code="USD">
+                    </lightning-formatted-number>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-left_small">
+                <div class="kpi">
+                    <div class="kpi__label">Principal</div>
+                    <lightning-formatted-number
+                        class="kpi__value"
+                        value={p}
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2"
+                        format-style="currency"
+                        currency-code="USD">
+                    </lightning-formatted-number>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12" medium-device-size="6" padding="horizontal-small">
+                    <lightning-input type="date" label="From Date" onchange={handleFromDate}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="horizontal-small">
+                    <lightning-input type="date" label="To Date" onchange={handleToDate}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" medium-device-size="4" padding="horizontal-small">
+                    <lightning-input type="number" label="Principal Amount" value={p} onchange={handleClickPrice}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" medium-device-size="4" padding="horizontal-small">
+                    <lightning-input label="Total Number of Months" value={numberOfMonths} read-only></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" medium-device-size="4" padding="horizontal-small">
+                    <lightning-combobox
+                        label="Rate of Interest"
+                        value={r}
+                        placeholder="Select Rate (%)"
+                        options={rateOptions}
+                        onchange={handleClickROI}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" padding="horizontal-small" class="slds-m-top_small">
+                    <lightning-button variant="brand" label="Calculate" onclick={calculateSi}></lightning-button>
+                    <lightning-button class="slds-m-left_x-small" variant="neutral" label="Reset" onclick={resetForm}></lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+
+        <!-- Quick info -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_small slds-grid slds-wrap">
+            <div class="chip">
+                <span class="chip__label">Days</span>
+                <span class="chip__value">{numberOfDays}</span>
+            </div>
+            <div class="chip">
+                <span class="chip__label">Months (fractional)</span>
+                <span class="chip__value">{numberOfMonthsWithDivision}</span>
+            </div>
+            <div class="chip">
+                <span class="chip__label">Rate</span>
+                <span class="chip__value">{r}%</span>
+            </div>
+        </div>
+
+        <!-- Total panel -->
+        <div class="total slds-p-around_medium slds-m-horizontal_medium slds-m-bottom_medium">
+            <div class="total__label">Total (Principal + Total Interest)</div>
+            <lightning-formatted-number
+                class="total__value"
+                value={totalInterestAndAmount}
+                minimum-fraction-digits="2"
+                maximum-fraction-digits="2"
+                format-style="currency"
+                currency-code="USD">
+            </lightning-formatted-number>
+        </div>
+    </lightning-card>
+</template>

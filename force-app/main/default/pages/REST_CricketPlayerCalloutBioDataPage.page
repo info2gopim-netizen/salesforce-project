@@ -1,0 +1,70 @@
+<!--Sample Player Id Data 35320,33757 -->
+<apex:page controller="REST_CricketPlayerCallout_Version1_1" showHeader="false" lightningStylesheets="true">
+    <apex:pageMessages />
+    <apex:form >
+        <apex:pageBlock title="Player Bio-Data with stats">
+            
+            <apex:pageBlockSection title="Search Bio-Data by Palyer Id" columns="2" collapsible="false">
+                <apex:outputLabel >Search By Player Id</apex:outputLabel>
+                <apex:inputText value="{!searchByPlayerId}" />
+                <apex:commandButton value="Search with the Player Id" action="{!findPlayerBioData}" />
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Player Bio-Data" columns="1" collapsible="false">
+                <apex:outputText label="Player For" value="{!playerstatObj.country}" />
+                <apex:outputText value="{!playerstatObj.pid}" label="Player Id" />
+                 <apex:outputText value="{!playerstatObj.name}" label="Player Name" />
+                <apex:outputText label="Born" value="{!playerstatObj.born}" />
+                <apex:outputText label="Age" value="{!playerstatObj.currentAge}" />
+                <apex:outputText label="Batting Style" value="{!playerstatObj.battingStyle}" />
+                <apex:outputText label="Bowling Style" value="{!playerstatObj.bowlingStyle}" />
+                <apex:pageBlockSectionItem >
+                    <apex:outputText value="{!playerstatObj.profile}" label="Description" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Major Teams Affiliated With" columns="1" collapsible="false">
+                <apex:outputText label="Major Teams" value="{!playerstatObj.majorTeams}" />
+                <apex:outputText label="Palying Role"  value="{!playerstatObj.playingRole}"/>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Batting Performance" columns="1" collapsible="false">
+                <apex:pageBlockTable value="{!playerslisttatObj}" var="pobj">
+                    <apex:column headerValue="League">                 
+                    </apex:column>
+                    <apex:column headerValue="50" value="{!pobj.NumberOf_50s}" />
+                    <apex:column headerValue="100" value="{!pobj.NumberOf_100s}" />
+                    <apex:column headerValue="St" value="{!pobj.St}" />
+                    <apex:column headerValue="Ct" value="{!pobj.Ct}" />
+                    <apex:column headerValue="4s" value="{!pobj.NumberOf_4s}" />
+                    <apex:column headerValue="6s" value="{!pobj.NumberOf_6s}" />
+                    <apex:column headerValue="Avg" value="{!pobj.Batting_Ave}" />
+                    <apex:column headerValue="Hs" value="{!pobj.Hs}" />
+                    <apex:column headerValue="BF" value="{!pobj.BF}" />
+                    <apex:column headerValue="Runs" value="{!pobj.Batting_Runs}" />
+                    <apex:column headerValue="NO" value="{!pobj.NO}" />
+                    <apex:column headerValue="Inns" value="{!pobj.Batting_Inns}" />
+                    <apex:column headerValue="Mat" value="{!pobj.Batting_Mat}" />
+                </apex:pageBlockTable> 
+            </apex:pageBlockSection>
+            <apex:pageBlockSection title="Bowling Performance" columns="1" collapsible="false">
+                <apex:pageBlockTable value="{!playerslisttatObj}" var="pobj">
+                      <apex:column headerValue="League">
+                    </apex:column>
+                    <apex:column headerValue="10w" value="{!pobj.NumberOfWickets_10s}" />
+                    <apex:column headerValue="5w" value="{!pobj.NumberOfWickets_5s}" />
+                    <apex:column headerValue="4w" value="{!pobj.NumberOfWickets_4s}" />
+                    <apex:column headerValue="Econ" value="{!pobj.Econ}" />
+                    <apex:column headerValue="Ave" value="{!pobj.Bowling_Ave}" />
+                    <apex:column headerValue="BBM" value="{!pobj.BBM}" />
+                    <apex:column headerValue="BBI" value="{!pobj.BBI}" />
+                    <apex:column headerValue="Wickets" value="{!pobj.Wkts}" />
+                    <apex:column headerValue="Runs" value="{!pobj.Bowling_Runs}" />
+                    <apex:column headerValue="Balls" value="{!pobj.Balls}" />
+                    <apex:column headerValue="Inns" value="{!pobj.Bolwing_Inns}" />
+                    <apex:column headerValue="Mat" value="{!pobj.Bolwing_Mat}" />               
+                </apex:pageBlockTable> 
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

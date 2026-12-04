@@ -1,0 +1,39 @@
+<template>
+    <div class="slds-p-around_large">
+        <lightning-card variant="Narrow" title="Wrapper Class Demo" icon-name="standard:opportunity">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered" border="1" cellpadding="5"
+                cellspacing="5">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col"> Opportunity Name </th>
+                        <th scope="col"> Account Name </th>
+                        <th scope="col"> Stage </th>
+                        <th scope="col"> Opportunity Description </th>
+                        <th scope="col"> Account Type </th>
+                        <th scope="col"> Get Record Id </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template if:true={opportunityData} for:each={opportunityData.data} for:item="oppt"
+                        for:index="index">
+                        <tr class="slds-hint-parent" key={oppt.Id}>
+                            <th scope="row"> {oppt.Name} </th>
+                            <th scope="row"> {oppt.AccountName} </th>
+                            <th scope="row"> {oppt.StageName} </th>
+                            <th scope="row"> {oppt.CreatedDate} </th>
+                            <th scope="row"> {oppt.AccountType}</th>
+                            <th scope="row">
+                                <lightning-button variant="brand" label="Get Current RecordId" onclick={handleClick}
+                                    value={oppt.Id}></lightning-button>
+                            </th>
+                        </tr>
+                    </template>
+                </tbody>
+                <tr>
+                    <td colspan="5" style="text-align: center; font-size:17px;"><span style="font-weight:bold;">Selected
+                            Record Id → </span> <strong style="color:#ff0000;">{displaySelectedRecordId}</strong></td>
+                </tr>
+            </table>
+        </lightning-card>
+    </div>
+</template>

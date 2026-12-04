@@ -1,0 +1,13 @@
+<apex:page sidebar="false" showHeader="false">
+<apex:form >
+<apex:pageblock title="Static Citites List">
+     <apex:pageBlockSection >
+        <apex:selectList size="1" >    
+            <apex:selectOption itemValue="HYDERABAD" itemLabel="Hyderabad"></apex:selectOption>
+             <apex:selectOption itemValue="BANGALORE" itemLabel="Bangalore"></apex:selectOption>
+            <apex:selectOption itemValue="AMARAVATHI" itemLabel="Amaravathi"></apex:selectOption>
+        </apex:selectList>
+     </apex:pageBlockSection>
+</apex:pageblock>
+</apex:form>
+</apex:page>

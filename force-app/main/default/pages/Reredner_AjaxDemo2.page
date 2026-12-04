@@ -1,0 +1,25 @@
+<apex:page controller="SOQL_SearchController">
+    <apex:form >
+        Country: <input type="text"/><br/><br/>
+        <apex:outputLabel >Search By Account Name: </apex:outputLabel>&nbsp;&nbsp;
+        <apex:selectList size="1" value="{!searchName}">
+            <apex:selectOption itemValue="--Select--" itemLabel="--Select--" />
+            <apex:selectOption itemValue="Greendot Media" itemLabel="Greendot Media" />
+            <apex:selectOption itemValue="Test" itemLabel="Test" />
+            <apex:selectOption itemValue="Express Logistics and Transport" itemLabel="Express Logistics and Transport" />
+        </apex:selectList>&nbsp;&nbsp;
+        <apex:commandButton value="Search" action="{!doSearch}" reRender="msg,out" />
+        <apex:pageMessages id="msg"/>
+        
+        <apex:outputPanel id="out" >
+            <apex:pageBlock title="Render Demo" rendered="{! IF(accList.Size == 0,false,true) }">
+                <apex:pageBlockTable value="{!accList}" var="acc">
+                    <apex:column value="{!acc.Name}" />
+                    <apex:column value="{!acc.Industry}" />
+                    <apex:column value="{!acc.Type}" />
+                    <apex:column value="{!acc.Phone}" />
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

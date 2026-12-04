@@ -1,0 +1,20 @@
+<apex:page controller="REST_ParseXMLResponse" >
+    <apex:pageMessages />
+    <apex:form >
+        <apex:pageBlock title="Please Enter Customer ID">
+            <apex:pageBlockButtons location="top">
+                <apex:outputLabel >Search By CustomerID </apex:outputLabel> &nbsp;&nbsp;
+                <apex:inputText value="{!searchId}" /> &nbsp;&nbsp;
+                <apex:commandButton value="Search with CustomerId" action="{!searchByCustId}" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockTable value="{!customerlist}" var="cust">
+                <apex:column value="{!cust.idVal}" headerValue="Customer ID" />
+                <apex:column value="{!cust.firstName}" headerValue="Customer FirstName" />
+                <apex:column value="{!cust.lastName}" headerValue="Customer LastName" />
+                <apex:column value="{!cust.street}" headerValue="Street" />
+                <apex:column value="{!cust.city}" headerValue="City" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

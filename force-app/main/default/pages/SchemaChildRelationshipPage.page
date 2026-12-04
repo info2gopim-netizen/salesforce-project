@@ -1,0 +1,14 @@
+<apex:page controller="SchemaChildRelationship" >
+    <apex:form >
+        <apex:pageBlock title="All List of Objects">
+            <apex:selectList size="1">
+                <apex:selectOptions value="{!options}"/>
+            </apex:selectList>
+        </apex:pageBlock>
+        <apex:pageBlock title="All Data List of Objects">
+            <apex:dataList value="{!options}" var="opt"> 
+                {! opt.label }
+            </apex:dataList>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Use Of Asyn and Await" variant="base">
+        <lightning-button variant="Brand" label="Get Account Details" title="Account Details"
+          onclick={asyncButtonHandler}></lightning-button> <br/>
+          <strong>******Account Data****************</strong>
+      <div style="slds-p-horizontal_small">
+        <template lwc:if={asynAccountDetails} for:each={asynAccountDetails} for:item="acc" for:index="index">
+          <li key={acc.Id}>
+            <strong>Name:- </strong>{acc.Name}
+          </li>
+        </template>
+      </div> <br/>
+      <strong>******Contact Data****************</strong>
+      <div style="slds-p-horizontal_small">
+        <template lwc:if={asynContactDetails} for:each={asynContactDetails} for:item="con" for:index="index">
+          <li key={con.Id}>
+            <strong>Contact Name:- </strong>{con.Name}
+          </li>
+        </template>
+      </div>
+    </lightning-card>
+  </template>

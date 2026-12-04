@@ -1,0 +1,9 @@
+<apex:page controller="ReadFileFromStaticResourceMetadata">
+    <apex:form >
+        <apex:sectionHeader title="Read Data from Flat file"/>
+        <apex:pagemessages />
+        <apex:pageBlock >
+            {!textFromSomeUniqueName}
+        </apex:pageBlock>       
+    </apex:form>  
+</apex:page>

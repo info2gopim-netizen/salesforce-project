@@ -1,0 +1,29 @@
+<apex:page >
+    <apex:includeScript value="{! URLFOR($Resource.JqueryUI,'/mgr/js/jquery.js') }"/>
+    <apex:includeScript value="{! URLFOR($Resource.JqueryUI,'/mgr/js/jquery-ui.js') }"/>
+    <apex:includeScript value="{! URLFOR($Resource.JqueryUI,'/mgr/js/jquery-ui.min.js') }"/>
+    <script type="text/javascript">
+    j$= jQuery.noConflict();
+    if(j$)
+    {
+        alert('jQuery Loaded succefully!'); 
+    }
+    else
+    { 
+        alert('jQuery Not Loaded'); 
+    }
+    
+    function show()
+    {
+        //j$('[id$=one]').hide();  
+        j$('[id$=one]').toggle();  //Refering HTML tag with Id
+    }
+    </script>  
+    <apex:pageBlock title="PageBlock1" onmouseover="show()" id="two">
+        This is PageBlock one.
+    </apex:pageBlock>
+    <apex:pageBlock title="PageBlock2" id="one">
+        This is PageBlock one.
+    </apex:pageBlock>
+    
+</apex:page>

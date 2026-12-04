@@ -1,0 +1,6 @@
+<apex:page >
+  <h1>IF Else Test </h1>==>
+   {! if(contains('salesforce','force'),'True_Salesforce','False_Cond_NotSalesforce')}<br/>
+   
+   <b>If Else Test  ==></b> {! if(CONTAINS('MARRIGOPI','GOPI'),'TRUE','FALSE')}<br/>
+</apex:page>

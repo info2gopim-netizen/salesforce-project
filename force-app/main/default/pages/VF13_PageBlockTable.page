@@ -1,0 +1,63 @@
+<apex:page standardController="Account" recordSetVar="Items">
+    <apex:form >
+        <style>
+            .one{
+            background:red;
+            }
+            .two{
+            background:yellow;
+            }
+            .three{
+            background:blue;
+            }
+            .four{
+            width: 50px;
+            }
+        </style>
+        <apex:pageBlock title="PageBlock Table">
+            <apex:pageBlockTable value="{!Items }" var="a">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="PageBlock Table with Rows">
+            <apex:pageBlockTable value="{!Items }" var="a" first="3" rows="2" rowClasses="two">
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="PageBlock Table with Column Width">
+            <apex:pageBlockTable value="{!Items }" var="a" columnsWidth="50,50,50,50" >
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="PageBlock Table with Stylesheet">
+            <apex:pageBlockTable value="{!Items }" var="a" captionClass="one" footerClass="two" headerClass="three" >
+                <apex:facet name="caption">Pageblock caption</apex:facet>
+                <apex:facet name="header">PageBlock Header</apex:facet>
+                <apex:facet name="footer">PageBlock Footer</apex:facet>
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        <apex:pageBlock title="PageBlock Table with Inline Stylesheet" >
+            <apex:pageBlockTable value="{!Items }" align="right" var="a" columnsWidth="50,50,50,50" captionStyle="color:green" styleClass="four">
+                <apex:facet name="caption">Pageblock caption</apex:facet>
+                <apex:column value="{! a.Name}"/>
+                <apex:column value="{! a.Industry}"/>
+                <apex:column value="{! a.Phone}"/>
+                <apex:column value="{! a.Type}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

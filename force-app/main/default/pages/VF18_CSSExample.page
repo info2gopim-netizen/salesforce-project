@@ -1,0 +1,10 @@
+<apex:page >
+    <style>
+        .one
+        {
+        background: blue;
+        }
+    </style>
+    <apex:outputLabel value="Example" styleClass="one"/><br/>
+    <apex:outputLabel value="Test Color" style="color:red"/>
+</apex:page>

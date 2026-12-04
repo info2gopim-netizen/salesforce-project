@@ -1,0 +1,12 @@
+<apex:page >
+    <apex:form >
+        <script>
+        function show()
+        {
+            var uName = '{!$User.FirstName}';
+            alert('UserName is ==>'+uName);
+        }
+        </script>
+        <apex:commandButton onclick="show()" value="click"/>
+    </apex:form>
+</apex:page>

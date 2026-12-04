@@ -1,0 +1,22 @@
+<apex:page >
+    <script src="../../soap/ajax/40.0/connection.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+    var printResult='\n';
+    var result = sforce.connection.query("select name, id from account");
+    var queryMore = true;
+    while (queryMore) {
+        var records = result.getArray("records");
+        for (var i = 0; i < records.length; i++) {
+            printResult = printResult+'Account Name:==>'+records[i].Name+'\n';
+        }
+           alert(printResult);
+        if (result.getBoolean("done")) {
+            queryMore = false;
+        } else {
+            result = sforce.connection.queryMore(result.queryLocator);
+        }
+    }
+ 
+    </script>
+</apex:page>

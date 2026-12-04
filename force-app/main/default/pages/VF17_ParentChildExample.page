@@ -1,0 +1,15 @@
+<apex:page standardController="Account" recordSetVar="accs">
+    <apex:form >
+        <apex:pageBlock title="Parent Child relation">
+            <apex:pageBlockTable value="{! accs }" var="a">
+                <apex:column value="{!a.Name}"/>
+                <apex:column value="{! a.Industry }"/>
+                <apex:column >
+                    <apex:dataList value="{!a.contacts}" var="cons">
+                       {!cons.Phone}
+                    </apex:dataList>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

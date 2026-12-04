@@ -1,0 +1,28 @@
+<template>
+    <lightning-card variant="Narrow" title="Progress Bar Example" icon-name="standard:account">
+        <div class="slds-m-around_large">
+            <div class="slds-grid slds-grid_align-spread slds-p-bottom_x-small">
+                <span>Track Progress</span>
+                <span aria-hidden="true">
+                    <strong>{progress}% Complete</strong>
+                </span>
+            </div>
+            <lightning-progress-bar value={progress} size="large"></lightning-progress-bar>
+        </div>
+        <lightning-input type="text" variant="standard" name="firstName" label="First Name" onchange={handleChange}
+            value={firstName}></lightning-input>
+        <lightning-input type="text" variant="standard" name="lastName" label="Last Name" onchange={handleChange}
+            value={lastName}></lightning-input>
+        <lightning-input type="date" variant="standard" name="birthdate" label="Birthdate" onchange={handleChange}
+            value={birthdate}></lightning-input>
+        <lightning-input type="email" variant="standard" name="emailAddress" label="Email" onchange={handleChange}
+            value={emailAddress}></lightning-input>
+        <lightning-input type="tel" variant="standard" name="mobile" label="Phone Number" onchange={handleChange}
+            value={mobile}></lightning-input><br />
+        <div class="slds-m-around_medium">
+            <lightning-button variant="brand" label="Reset" title="Reset" onclick={handleReset}></lightning-button>
+            &nbsp;
+            <lightning-button variant="brand" label="Submit" title="Submit" onclick={handleSubmit}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

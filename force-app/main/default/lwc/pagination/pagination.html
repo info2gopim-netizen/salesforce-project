@@ -1,0 +1,14 @@
+<template>
+    
+    <div class="container slds-float_right">
+        <p>
+            <lightning-button-icon  size="large" class="slds-p-around_small" variant="bare" disabled={disableleftarrow} onclick={handlePrevious} icon-name="utility:chevronleft"></lightning-button-icon >
+            <span>
+                <template  for:each={pageList} for:item="p" for:index="index" >
+                    <lightning-button class="pagination-button" key={p} label={p} onclick={handleClick} data-index ={index}></lightning-button>
+                </template>
+            </span>
+            <span class="navigation">&nbsp; &nbsp; Next<lightning-button-icon  size="large" class="slds-p-vertical_small slds-p-left_small" variant="bare" onclick={handleNext} disabled={disablerightarrow} icon-name="utility:chevronright"></lightning-button-icon ></span>
+        </p>
+    </div>
+</template>

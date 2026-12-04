@@ -1,0 +1,20 @@
+<apex:page >
+    <apex:form >
+        <script>
+        function myFunction()
+        { 
+            document.getElementById("demo").innerHTML = "Hello JavaScript!";
+            document.getElementById("demo").style.color = "red";
+        }
+        </script>
+        <h1>My First JavaScript</h1>
+        
+        <p>JavaScript can change the content of an HTML element:</p>
+        
+        <button type="button" onclick="myFunction()">Click Me!</button>
+        
+        <p id="demo">This is a demonstration.</p>
+        
+        <apex:outputLabel id="two"></apex:outputLabel>
+    </apex:form>
+</apex:page>

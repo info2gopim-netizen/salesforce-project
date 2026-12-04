@@ -1,0 +1,27 @@
+<apex:page controller="ActionSupportParamDemoController">
+    <apex:form >
+        <apex:selectRadio value="{!selectedValue}">
+            <apex:selectOption itemLabel="Read and sign" itemValue="true"/> 
+             <apex:selectOption itemLabel="No read and sign"  itemValue="false"/>  
+            <apex:selectOptions value="{!recOptions}"/><br/>
+            <apex:actionSupport event="onchange" action="{!pmRecPR}" />             
+            <!-- <apex:actionSupport event="onchange" action="{!pmRecPR}"  reRender="ResultPanel"/>      -->
+        </apex:selectRadio>
+        
+        <apex:repeat value="{!accounts}" var="account">
+            <apex:inputCheckbox value="{!account.IsActive__c}">
+                <apex:actionSupport event="onchange"
+                                    action="{!handleAccountCheckboxChange}"
+                                    reRender="ResultPanel">
+                    <apex:param id="account" name="accountId" value="{!account.Id}"
+                                assignTo="{!targetAccountId}"/>
+                </apex:actionSupport>
+            </apex:inputCheckbox>
+            {!account.Name}
+        </apex:repeat>
+    </apex:form>
+    <apex:outputPanel id="ResultPanel">
+        Selected: {!selectedAccountId} <br/>
+        Selected Radio: {!selectedValue}
+    </apex:outputPanel>
+</apex:page>

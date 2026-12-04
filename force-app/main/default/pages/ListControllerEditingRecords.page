@@ -1,0 +1,18 @@
+<apex:page standardController="Opportunity" recordSetVar="opps" tabStyle="Opportunity" >
+    <apex:form >
+        <apex:pageBlock title="Editing Records with List Controller">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Save" action="{!save}" />
+            </apex:pageBlockButtons>
+            <apex:pageBlockTable value="{!opps}" var="o" >
+                <apex:column value="{!o.name}"/>
+                <apex:column headerValue="Stage">
+                    <apex:inputField value="{!o.stageName}" />
+                </apex:column>
+                <apex:column headerValue="CloseDate">
+                    <apex:inputField value="{!o.closeDate}" />
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,11 @@
+<apex:page standardController="Account" contentType="application/vnd.ms-excel" cache="true">
+    <apex:form >
+        <apex:pageBlock title="Export Results" >
+            <apex:pageBlockTable value="{!account.contacts}" var="acc" >
+                <apex:column value="{!acc.name}"/>
+                <apex:column value="{!acc.mailingcity}"/>
+                <apex:column value="{!acc.email}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
